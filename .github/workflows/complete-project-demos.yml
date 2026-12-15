@@ -6,6 +6,7 @@ on:
     paths:
       - "package.json"
       - "scripts/capture-demos.mjs"
+      - "scripts/verify-portfolio.mjs"
   workflow_dispatch:
 
 permissions:
@@ -108,3 +109,9 @@ jobs:
         run: |
           bun run lint
           bun run build
+
+      - name: Install Chromium for browser verification
+        run: bunx playwright install --with-deps chromium
+
+      - name: Verify desktop, mobile, links and all video controls
+        run: bun run verify:e2e
