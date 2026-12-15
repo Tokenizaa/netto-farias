@@ -60,16 +60,6 @@ export function Footer({
             Sobre
           </a>
           <a
-            href="#servicos"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateSection('servicos');
-            }}
-            className="transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
-          >
-            Serviços
-          </a>
-          <a
             href="#projetos"
             onClick={(e) => {
               e.preventDefault();
@@ -78,6 +68,16 @@ export function Footer({
             className="transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
           >
             Projetos
+          </a>
+          <a
+            href="#servicos"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateSection('servicos');
+            }}
+            className="transition-colors hover:text-slate-950 dark:hover:text-white whitespace-nowrap"
+          >
+            Serviços
           </a>
           <a
             href="#competencias"

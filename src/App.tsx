@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/Footer.tsx';
 import { Navbar, type SectionAnchor } from './components/Navbar.tsx';
+import { WhatsAppTriageButton } from './components/WhatsAppTriageButton.tsx';
 import { AdminPage } from './pages/AdminPage.tsx';
 import { OnePagePortfolio } from './pages/OnePagePortfolio.tsx';
 import type {
@@ -11,8 +12,8 @@ import type {
 const SECTION_ORDER: SectionAnchor[] = [
   'inicio',
   'apresentacao',
-  'servicos',
   'projetos',
+  'servicos',
   'competencias',
   'contato',
 ];
@@ -168,6 +169,8 @@ export default function App() {
         onNavigatePath={navigatePath}
         contact={contact}
       />
+
+      {!isAdminRoute && <WhatsAppTriageButton />}
     </div>
   );
 }

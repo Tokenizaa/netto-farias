@@ -18,8 +18,8 @@ interface NavbarProps {
 const NAV_ITEMS: { label: string; section: SectionAnchor }[] = [
   { label: 'Início', section: 'inicio' },
   { label: 'Sobre', section: 'apresentacao' },
-  { label: 'Serviços', section: 'servicos' },
   { label: 'Projetos', section: 'projetos' },
+  { label: 'Serviços', section: 'servicos' },
   { label: 'Contato', section: 'contato' },
 ];
 

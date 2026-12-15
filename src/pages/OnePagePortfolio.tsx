@@ -169,7 +169,6 @@ export function OnePagePortfolio({
 }: OnePagePortfolioProps) {
   const [selectedTrack, setSelectedTrack] = useState<PortfolioTrack>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [heroShowcaseIndex, setHeroShowcaseIndex] = useState(0);
 
   // Contact form state
   const [name, setName] = useState('');
@@ -182,10 +181,6 @@ export function OnePagePortfolio({
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-
-  const heroPreviewProjects = useMemo(() => projects.slice(0, 3), [projects]);
-  const activeHeroProject =
-    heroPreviewProjects[heroShowcaseIndex] || heroPreviewProjects[0] || null;
 
   const filteredProjects = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -317,37 +312,46 @@ export function OnePagePortfolio({
             </button>
           </div>
 
-          <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-              className="min-w-0 lg:col-span-6"
+              className="min-w-0 lg:col-span-7"
             >
-              <p className="text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400">
-                Portfólio profissional e técnico
+              <p className="font-display text-base font-bold tracking-tight text-slate-950 dark:text-white">
+                Netto Farias
+              </p>
+              <p className="mt-1 text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400 sm:text-sm">
+                Desenvolvedor Full-Stack | Inteligência Artificial | Automação e
+                Arquitetura de Soluções Digitais
               </p>
 
-              <h1 className="mt-3 font-display text-[clamp(2rem,3.5vw,3.1rem)] font-bold leading-[1.12] tracking-tight text-slate-950 dark:text-white [text-wrap:balance]">
+              <h1 className="mt-4 font-display text-[clamp(2rem,3.5vw,3.1rem)] font-bold leading-[1.12] tracking-tight text-slate-950 dark:text-white [text-wrap:balance]">
                 Transformo desafios de negócio em soluções digitais funcionais.
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 dark:text-slate-300">
-                Sou{' '}
-                <strong className="font-semibold text-slate-900 dark:text-white">
-                  Netto Farias
-                </strong>
-                , desenvolvedor Full-Stack com atuação em arquitetura de
-                aplicações, inteligência artificial, integrações e automação de
-                processos.
-              </p>
-
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                Desenvolvo soluções digitais de ponta a ponta — da compreensão do
-                problema e definição da arquitetura até a implementação,
-                integração e evolução do produto. Atuo de forma independente e
-                também como parceiro técnico de agências, empresas e equipes.
-              </p>
+              <div className="mt-5 max-w-xl space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+                <p>
+                  Sou{' '}
+                  <strong className="font-semibold text-slate-900 dark:text-white">
+                    Netto Farias
+                  </strong>
+                  , desenvolvedor Full-Stack com atuação em arquitetura de
+                  aplicações, inteligência artificial, integrações e automação
+                  de processos.
+                </p>
+                <p>
+                  Desenvolvo soluções digitais de ponta a ponta, conectando
+                  visão de negócio, tecnologia e execução para transformar
+                  necessidades reais em aplicações funcionais.
+                </p>
+                <p>
+                  Atuo de forma independente e também como parceiro técnico de
+                  empresas, agências e equipes que precisam desenvolver,
+                  integrar ou evoluir soluções digitais.
+                </p>
+              </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
@@ -358,7 +362,7 @@ export function OnePagePortfolio({
                   }}
                   className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0"
                 >
-                  <span>Conhecer meu trabalho</span>
+                  <span>Conhecer meus projetos</span>
                   <ArrowDown className="h-4 w-4" />
                 </a>
 
@@ -373,71 +377,35 @@ export function OnePagePortfolio({
                   Conversar sobre um projeto
                 </a>
               </div>
-
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
-                <a
-                  href="#servicos"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigateSection('servicos');
-                  }}
-                  className="inline-flex items-center gap-1.5 font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                >
-                  <span>Contratar serviços profissionais</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-                <span aria-hidden="true">·</span>
-                <span>Atuação independente e parceria técnica B2B</span>
-              </div>
             </motion.div>
 
-            {/* Right column: Real live-captured engineering evidence */}
+            {/* Right column: Real Photograph of Netto Farias */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.44, ease: [0.16, 1, 0.3, 1] }}
-              className="min-w-0 lg:col-span-6"
+              className="min-w-0 lg:col-span-5"
             >
-              {activeHeroProject ? (
-                <div className="studio-card-shadow rounded-2xl border border-slate-200/90 bg-[#FAFBFD] p-3 dark:border-white/[0.08] dark:bg-[#0B0F17]">
-                  <DemoVideoPlayer
-                    key={activeHeroProject.slug}
-                    title={getProjectDisplayTitle(activeHeroProject)}
-                    domainLabel={
-                      activeHeroProject.technical.domains[0] ||
-                      activeHeroProject.slug
-                    }
-                    demoVideo={activeHeroProject.editorial.demoVideo}
+              <figure className="studio-card-shadow mx-auto max-w-[420px] overflow-hidden rounded-2xl border border-slate-200/90 bg-[#FAFBFD] p-3 dark:border-white/[0.08] dark:bg-[#111827] lg:ml-auto lg:mr-0 lg:max-w-none">
+                <div className="overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100 dark:border-white/[0.06] dark:bg-[#0B0F17]">
+                  <img
+                    src="/images/netto-farias.png"
+                    alt="Fotografia de Netto Farias, desenvolvedor Full-Stack, especialista em inteligência artificial e automação"
+                    className="aspect-square w-full object-cover object-center"
                   />
-
-                  <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                    {heroPreviewProjects.map((proj, idx) => {
-                      const isSelected = idx === heroShowcaseIndex;
-                      return (
-                        <button
-                          key={proj.key}
-                          type="button"
-                          onClick={() => setHeroShowcaseIndex(idx)}
-                          className={`min-w-0 rounded-xl border p-3 text-left transition-colors ${
-                            isSelected
-                              ? 'border-blue-500/60 bg-white dark:border-blue-400/50 dark:bg-[#111827]'
-                              : 'border-slate-200/80 bg-white/70 hover:border-slate-300 dark:border-white/[0.07] dark:bg-[#111827]/70 dark:hover:border-white/20'
-                          }`}
-                        >
-                          <p className="truncate text-[11px] font-medium text-blue-600 dark:text-blue-400">
-                            {getProjectCategoryLabel(proj)}
-                          </p>
-                          <p className="mt-0.5 truncate font-display text-xs font-bold text-slate-900 dark:text-white">
-                            {getProjectDisplayTitle(proj)}
-                          </p>
-                        </button>
-                      );
-                    })}
-                  </div>
                 </div>
-              ) : (
-                <div className="aspect-[16/10] w-full animate-pulse rounded-2xl border border-slate-200/80 bg-slate-100 dark:border-white/[0.08] dark:bg-white/[0.04]" />
-              )}
+                <figcaption className="px-1.5 pt-3 pb-1 text-xs text-slate-600 dark:text-slate-300">
+                  <span className="font-display font-semibold text-slate-900 dark:text-white">
+                    Netto Farias
+                  </span>
+                  <span className="mx-1.5 text-slate-400" aria-hidden="true">
+                    ·
+                  </span>
+                  <span>
+                    Arquitetura de Software, IA e Soluções Digitais
+                  </span>
+                </figcaption>
+              </figure>
             </motion.div>
           </div>
         </div>
@@ -448,19 +416,8 @@ export function OnePagePortfolio({
         id="apresentacao"
         className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24"
       >
-        <div className="grid items-center gap-10 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-4">
-            <div className="studio-card-shadow overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 dark:border-white/[0.08] dark:bg-[#111827]">
-              <img
-                src="/src/assets/images/portrait_netto_farias_1796975218903.jpg"
-                alt="Retrato profissional de Netto Farias, desenvolvedor Full-Stack"
-                referrerPolicy="no-referrer"
-                className="aspect-[4/5] w-full rounded-xl object-cover object-top"
-              />
-            </div>
-          </div>
-
-          <div className="min-w-0 lg:col-span-8">
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 lg:col-span-7">
             <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
               Atuação profissional
             </p>
@@ -487,84 +444,30 @@ export function OnePagePortfolio({
                 sua implementação, integração, manutenção e evolução.
               </p>
             </div>
-
-            <div className="mt-8 grid gap-6 sm:grid-cols-3">
-              {AUDIENCE_PILLARS.map((pillar) => (
-                <div
-                  key={pillar.title}
-                  className="border-t border-slate-200 pt-4 dark:border-white/[0.1]"
-                >
-                  <h3 className="font-display text-sm font-bold text-slate-950 dark:text-white">
-                    {pillar.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    {pillar.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. SERVIÇOS PROFISSIONAIS B2B */}
-      <section
-        id="servicos"
-        className="border-t border-slate-200/80 bg-white dark:border-white/[0.08] dark:bg-[#0D131F]"
-      >
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
-              Serviços e parcerias técnicas
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white [text-wrap:balance] sm:text-3xl">
-              Como posso contribuir com sua empresa ou equipe
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Atuação profissional independente para contratação direta em
-              projetos específicos, demandas recorrentes ou parceria técnica com
-              agências, consultorias e equipes de tecnologia.
-            </p>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {PROFESSIONAL_SERVICES.map((service) => (
-              <article
-                key={service.index}
-                className="flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-[#FAFBFD] p-6 dark:border-white/[0.08] dark:bg-[#111827]"
+          <div className="min-w-0 space-y-5 lg:col-span-5">
+            {AUDIENCE_PILLARS.map((pillar) => (
+              <div
+                key={pillar.title}
+                className="border-t border-slate-200/85 pt-4 dark:border-white/[0.1]"
               >
-                <div>
-                  <span className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">
-                    {service.index}
-                  </span>
-                  <h3 className="mt-3 font-display text-lg font-bold leading-snug text-slate-950 dark:text-white">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="mt-6 border-t border-slate-200/70 pt-4 dark:border-white/[0.06]">
-                  <button
-                    type="button"
-                    onClick={() => handleSelectServiceForContact(service.title)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
-                  >
-                    <span>Conversar sobre esta demanda</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </article>
+                <h3 className="font-display text-sm font-bold text-slate-950 dark:text-white">
+                  {pillar.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                  {pillar.description}
+                </p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. PROJETOS E EXPERIÊNCIAS DE DESENVOLVIMENTO (13 PROJETOS COM VÍDEOS REAIS) */}
+      {/* 3. PROJETOS E EXPERIÊNCIAS DE DESENVOLVIMENTO (13 PROJETOS COM VÍDEOS REAIS) */}
       <section
         id="projetos"
-        className="border-y border-slate-200/80 bg-[#FAFBFD] dark:border-white/[0.08] dark:bg-[#0B0F17]"
+        className="border-y border-slate-200/80 bg-white dark:border-white/[0.08] dark:bg-[#0D131F]"
       >
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="flex flex-col justify-between gap-6 border-b border-slate-200/80 pb-8 dark:border-white/[0.08] lg:flex-row lg:items-end">
@@ -591,7 +494,7 @@ export function OnePagePortfolio({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Buscar projeto ou capacidade..."
                 aria-label="Buscar projeto ou capacidade"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#111827] dark:text-white dark:placeholder:text-slate-500"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFD] pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#111827] dark:text-white dark:placeholder:text-slate-500"
               />
             </div>
           </div>
@@ -614,7 +517,7 @@ export function OnePagePortfolio({
                   className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     active
                       ? 'border-blue-600 bg-blue-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-[#111827] dark:text-slate-300 dark:hover:border-white/20'
+                      : 'border-slate-200 bg-[#FAFBFD] text-slate-700 hover:border-slate-300 hover:bg-slate-50 dark:border-white/10 dark:bg-[#111827] dark:text-slate-300 dark:hover:border-white/20'
                   }`}
                 >
                   <span>{track.label}</span>
@@ -636,12 +539,12 @@ export function OnePagePortfolio({
               {[1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="h-96 animate-pulse rounded-3xl border border-slate-200/80 bg-white dark:border-white/[0.08] dark:bg-[#111827]"
+                  className="h-96 animate-pulse rounded-3xl border border-slate-200/80 bg-[#FAFBFD] dark:border-white/[0.08] dark:bg-[#111827]"
                 />
               ))}
             </div>
           ) : filteredProjects.length === 0 ? (
-            <div className="mt-12 rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-white/10 dark:bg-[#111827]">
+            <div className="mt-12 rounded-2xl border border-slate-200 bg-[#FAFBFD] p-10 text-center dark:border-white/10 dark:bg-[#111827]">
               <p className="font-display text-base font-bold text-slate-900 dark:text-white">
                 Nenhum projeto encontrado para esse filtro.
               </p>
@@ -677,7 +580,7 @@ export function OnePagePortfolio({
                   <article
                     key={project.key}
                     id={`projeto-${project.slug}`}
-                    className="studio-card-shadow rounded-3xl border border-slate-200/90 bg-white p-4 sm:p-6 lg:p-8 dark:border-white/[0.08] dark:bg-[#111827]"
+                    className="studio-card-shadow rounded-3xl border border-slate-200/90 bg-[#FAFBFD] p-4 sm:p-6 lg:p-8 dark:border-white/[0.08] dark:bg-[#111827]"
                   >
                     <div className="grid items-center gap-8 lg:grid-cols-12">
                       {/* Large, Readable Real Video Demonstration */}
@@ -763,12 +666,65 @@ export function OnePagePortfolio({
         </div>
       </section>
 
+      {/* 4. SERVIÇOS PROFISSIONAIS B2B */}
+      <section
+        id="servicos"
+        className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24"
+      >
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
+            Serviços e parcerias técnicas
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white [text-wrap:balance] sm:text-3xl">
+            Como posso contribuir com sua empresa ou equipe
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+            Atuação profissional independente para contratação direta em
+            projetos específicos, demandas recorrentes ou parceria técnica com
+            agências, consultorias e equipes de tecnologia.
+          </p>
+        </div>
+
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {PROFESSIONAL_SERVICES.map((service) => (
+            <article
+              key={service.index}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200/85 bg-white p-6 dark:border-white/[0.08] dark:bg-[#111827]"
+            >
+              <div>
+                <span className="font-mono text-xs font-semibold text-blue-600 dark:text-blue-400">
+                  {service.index}
+                </span>
+                <h3 className="mt-3 font-display text-lg font-bold leading-snug text-slate-950 dark:text-white">
+                  {service.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {service.description}
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-slate-200/70 pt-4 dark:border-white/[0.06]">
+                <button
+                  type="button"
+                  onClick={() => handleSelectServiceForContact(service.title)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+                >
+                  <span>Conversar sobre esta demanda</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       {/* 5. COMPETÊNCIAS */}
       <section
         id="competencias"
-        className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24"
+        className="border-t border-slate-200/80 bg-white dark:border-white/[0.08] dark:bg-[#0D131F]"
       >
-        <div className="grid gap-12 lg:grid-cols-12">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="grid gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
             <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
               Base técnica e engenharia
@@ -814,13 +770,14 @@ export function OnePagePortfolio({
               ))}
             </div>
           </div>
+          </div>
         </div>
       </section>
 
       {/* 6. PARCERIAS E CONTRATAÇÃO — CONTATO */}
       <section
         id="contato"
-        className="border-t border-slate-200/80 bg-white dark:border-white/[0.08] dark:bg-[#0D131F]"
+        className="border-t border-slate-200/80 bg-[#FAFBFD] dark:border-white/[0.08] dark:bg-[#0B0F17]"
       >
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="border-b border-slate-200/80 pb-8 dark:border-white/[0.08]">
@@ -852,7 +809,7 @@ export function OnePagePortfolio({
                 Canais diretos
               </h3>
 
-              <div className="studio-card-shadow divide-y divide-slate-100 rounded-2xl border border-slate-200/85 bg-[#FAFBFD] dark:divide-white/[0.06] dark:border-white/[0.08] dark:bg-[#111827]">
+              <div className="studio-card-shadow divide-y divide-slate-100 rounded-2xl border border-slate-200/85 bg-white dark:divide-white/[0.06] dark:border-white/[0.08] dark:bg-[#111827]">
                 <div className="p-5">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     WhatsApp
@@ -940,7 +897,7 @@ export function OnePagePortfolio({
 
             {/* Contact Form */}
             <div className="min-w-0 lg:col-span-7">
-              <div className="studio-card-shadow rounded-2xl border border-slate-200/85 bg-[#FAFBFD] p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111827]">
+              <div className="studio-card-shadow rounded-2xl border border-slate-200/85 bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111827]">
                 <h3 className="font-display text-base font-bold text-slate-950 dark:text-white">
                   Falar sobre uma oportunidade ou projeto
                 </h3>
