@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/complete-project-demos.yml"
+      - "package.json"
   workflow_dispatch:
 
 permissions:
@@ -30,8 +31,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Install project dependencies
-        run: npm install --no-audit --no-fund
+        run: bun install
 
       - name: Install FFmpeg
         run: |
@@ -92,5 +96,5 @@ jobs:
 
       - name: TypeScript and production build
         run: |
-          npm run lint
-          npm run build
+          bun run lint
+          bun run build
