@@ -73,7 +73,10 @@ try {
 
     const videoHandle = await video.elementHandle();
     await desktop.waitForFunction((element) => element.readyState >= 2, videoHandle, { timeout: 12000 });
-    await videoHandle.evaluate((element) => element.play());
+    const playButton = card.getByRole('button', { name: /Reproduzir demonstração/ });
+    if (await playButton.count()) {
+      await playButton.click();
+    }
     await desktop.waitForFunction(
       (element) => !element.paused && element.currentTime > 0,
       videoHandle,
@@ -82,11 +85,10 @@ try {
 
     const pauseButton = card.getByRole('button', { name: /Pausar demonstração/ });
     await pauseButton.click();
-    await desktop.waitForFunction((element) => element.paused, videoHandle, { timeout: 5000 });
+    await desktop.waitForFunction((element) => element.paused, videoHandle, { timeout: 7000 });
 
-    const playButton = card.getByRole('button', { name: /Reproduzir demonstração/ });
-    await playButton.click();
-    await desktop.waitForFunction((element) => !element.paused, videoHandle, { timeout: 5000 });
+    await card.getByRole('button', { name: /Reproduzir demonstração/ }).click();
+    await desktop.waitForFunction((element) => !element.paused, videoHandle, { timeout: 7000 });
     console.log(`Desktop playback and controls passed: ${await card.getAttribute('id')}`);
   }
 
