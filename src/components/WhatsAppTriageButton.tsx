@@ -282,10 +282,10 @@ export function WhatsAppTriageButton() {
         }
         aria-expanded={open}
         aria-haspopup="dialog"
-        className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-[#25D366] text-slate-950 shadow-[0_8px_24px_-6px_rgba(22,163,74,0.45)] transition-transform hover:scale-[1.03] hover:bg-[#20BD5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A] sm:bottom-6 sm:right-6 sm:h-12 sm:w-auto sm:px-5"
+        className="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center gap-2.5 rounded-full bg-[#25D366] text-white shadow-[0_8px_24px_-6px_rgba(22,163,74,0.45)] transition-transform hover:scale-[1.03] hover:bg-[#20BD5A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16A34A] sm:bottom-6 sm:right-6 sm:h-12 sm:w-auto sm:px-5"
       >
-        <WhatsAppIcon className="h-6 w-6 shrink-0 text-slate-950 sm:h-5 sm:w-5" />
-        <span className="hidden text-xs font-bold tracking-tight text-slate-950 sm:inline whitespace-nowrap">
+        <WhatsAppIcon className="h-6 w-6 shrink-0 text-white sm:h-5 sm:w-5" />
+        <span className="hidden text-xs font-bold tracking-tight text-white sm:inline whitespace-nowrap">
           Vamos conversar?
         </span>
       </button>
