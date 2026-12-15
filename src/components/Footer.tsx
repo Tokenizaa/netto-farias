@@ -1,19 +1,14 @@
-import { Moon, Sun } from 'lucide-react';
 import type { SiteContactSettings } from '../types/portfolio.ts';
 import { sanitizeExternalHref } from '../utils/projectHelpers.ts';
 import type { SectionAnchor } from './Navbar.tsx';
 
 interface FooterProps {
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
   onNavigateSection: (section: SectionAnchor) => void;
   onNavigatePath: (path: string) => void;
   contact: SiteContactSettings | null;
 }
 
 export function Footer({
-  theme,
-  onToggleTheme,
   onNavigateSection,
   onNavigatePath,
   contact,
@@ -129,24 +124,6 @@ export function Footer({
           >
             Curadoria
           </a>
-
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10 whitespace-nowrap shrink-0"
-          >
-            {theme === 'dark' ? (
-              <>
-                <Sun className="h-3.5 w-3.5" />
-                <span>Modo claro</span>
-              </>
-            ) : (
-              <>
-                <Moon className="h-3.5 w-3.5" />
-                <span>Modo escuro</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
     </footer>

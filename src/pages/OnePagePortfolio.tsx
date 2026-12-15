@@ -6,9 +6,7 @@ import {
   CheckCircle2,
   Mail,
   MessageSquare,
-  Moon,
   Search,
-  Sun,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { useMemo, useState, type FormEvent } from 'react';
@@ -30,8 +28,6 @@ interface OnePagePortfolioProps {
   projects: MergedProject[];
   loading: boolean;
   contact: SiteContactSettings | null;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
   onNavigateSection: (section: SectionAnchor) => void;
 }
 
@@ -163,8 +159,6 @@ export function OnePagePortfolio({
   projects,
   loading,
   contact,
-  theme,
-  onToggleTheme,
   onNavigateSection,
 }: OnePagePortfolioProps) {
   const [selectedTrack, setSelectedTrack] = useState<PortfolioTrack>('all');
@@ -288,28 +282,11 @@ export function OnePagePortfolio({
 
         <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 lg:pb-24 lg:pt-10">
           {/* Quiet utility strip */}
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 dark:border-white/[0.06]">
+          <div className="mb-10 border-b border-slate-100 pb-4 dark:border-white/[0.06]">
             <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
               Netto Farias · Desenvolvedor Full-Stack | Inteligência Artificial |
               Automação e Arquitetura de Soluções Digitais
             </p>
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:bg-white/[0.08] whitespace-nowrap shrink-0"
-            >
-              {theme === 'dark' ? (
-                <>
-                  <Sun className="h-3.5 w-3.5" />
-                  <span>Tema claro</span>
-                </>
-              ) : (
-                <>
-                  <Moon className="h-3.5 w-3.5" />
-                  <span>Tema escuro</span>
-                </>
-              )}
-            </button>
           </div>
 
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">

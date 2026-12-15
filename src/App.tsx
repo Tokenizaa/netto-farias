@@ -23,9 +23,10 @@ export default function App() {
     () => window.location.pathname || '/'
   );
   const [activeSection, setActiveSection] = useState<SectionAnchor>('inicio');
-  const [theme, setTheme] = useState<'dark' | 'light'>(() =>
-    document.documentElement.classList.contains('dark') ? 'dark' : 'light'
-  );
+
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []);
 
   const [projects, setProjects] = useState<MergedProject[]>([]);
   const [contact, setContact] = useState<SiteContactSettings | null>(null);
@@ -122,25 +123,8 @@ export default function App() {
     }
   }, []);
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === 'dark' ? 'light' : 'dark';
-      if (next === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      try {
-        localStorage.setItem('nf-theme', next);
-      } catch {
-        // ignore storage errors
-      }
-      return next;
-    });
-  }, []);
-
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAFBFD] text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100">
+    <div className="flex min-h-screen flex-col bg-[#0B0F17] text-slate-100">
       <Navbar
         currentPath={currentPath}
         activeSection={activeSection}
@@ -155,16 +139,12 @@ export default function App() {
             projects={projects}
             loading={loading}
             contact={contact}
-            theme={theme}
-            onToggleTheme={toggleTheme}
             onNavigateSection={navigateSection}
           />
         )}
       </div>
 
       <Footer
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onNavigateSection={navigateSection}
         onNavigatePath={navigatePath}
         contact={contact}
