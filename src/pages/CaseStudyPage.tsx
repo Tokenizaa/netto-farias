@@ -427,27 +427,12 @@ export function CaseStudyPage({
                   {getAccessStatusLabel(project.technical.publicAccess)}
                 </dd>
               </div>
-              <div>
-                <dt className="text-slate-500 dark:text-slate-400">Domínio</dt>
-                <dd className="mt-1 space-y-1 font-mono text-[11px] text-slate-700 dark:text-slate-300">
-                  {project.technical.domains.length > 0 ? (
-                    project.technical.domains.map((dom) => (
-                      <div key={dom} className="flex items-center gap-1.5 break-all">
-                        <Globe className="h-3 w-3 shrink-0 text-slate-400" />
-                        <span>{dom}</span>
-                      </div>
-                    ))
-                  ) : (
-                    <span>Nenhum domínio associado</span>
-                  )}
-                </dd>
-              </div>
               {project.technical.gitRepo && (
                 <div>
                   <dt className="text-slate-500 dark:text-slate-400">Repositório</dt>
                   <dd className="mt-1 flex items-center gap-1.5 font-mono text-[11px] text-slate-700 dark:text-slate-300">
                     <GitBranch className="h-3 w-3 shrink-0 text-slate-400" />
-                    <span className="break-all">{project.technical.gitRepo.repo}</span>
+                    <span>Repositório associado</span>
                   </dd>
                 </div>
               )}
