@@ -95,34 +95,40 @@ const PROFESSIONAL_SERVICES = [
     index: '01',
     title: 'Desenvolvimento Full-Stack',
     description:
-      'Desenvolvimento de aplicações web, plataformas, sistemas administrativos, painéis operacionais e produtos digitais.',
+      'Desenvolvimento de aplicações web, plataformas, sistemas administrativos, painéis operacionais e produtos digitais de ponta a ponta.',
   },
   {
     index: '02',
+    title: 'WordPress e Plataformas de Conteúdo',
+    description:
+      'Desenvolvimento e evolução de sites, portais e experiências digitais em WordPress, com personalizações, estruturas de conteúdo e funcionalidades sob medida.',
+  },
+  {
+    index: '03',
+    title: 'Vibe Coding e Desenvolvimento Assistido por IA',
+    description:
+      'Prototipação, experimentação e construção acelerada de aplicações com apoio de inteligência artificial, combinando velocidade com decisões técnicas e validação funcional.',
+  },
+  {
+    index: '04',
     title: 'Arquitetura e Estruturação de Sistemas',
     description:
       'Definição de arquitetura, organização de módulos, modelagem de dados, regras de negócio e estrutura técnica de aplicações.',
   },
   {
-    index: '03',
+    index: '05',
     title: 'Inteligência Artificial Aplicada',
     description:
       'Integração de modelos de IA em aplicações, construção de assistentes especializados, fluxos inteligentes e soluções baseadas em agentes.',
   },
   {
-    index: '04',
+    index: '06',
     title: 'Automação e Integrações',
     description:
       'Integração de APIs, serviços externos, sistemas empresariais e automação de processos operacionais.',
   },
   {
-    index: '05',
-    title: 'Desenvolvimento de Produtos Digitais',
-    description:
-      'Transformação de requisitos e ideias em soluções funcionais, desde a concepção até a implementação e evolução.',
-  },
-  {
-    index: '06',
+    index: '07',
     title: 'Parceria Técnica para Agências',
     description:
       'Atuação como desenvolvedor parceiro ou profissional independente para agências que precisam ampliar sua capacidade de entrega, executar projetos ou atender demandas técnicas especializadas.',
@@ -131,6 +137,8 @@ const PROFESSIONAL_SERVICES = [
 
 const COMPETENCIES = [
   'Desenvolvimento Full-Stack',
+  'WordPress e plataformas de conteúdo',
+  'Vibe Coding e desenvolvimento assistido por IA',
   'Frontend e experiência de utilização',
   'Backend, APIs e regras de negócio',
   'Arquitetura de aplicações',
@@ -143,6 +151,7 @@ const COMPETENCIES = [
 ];
 
 const VERIFIED_STACK = [
+  'WordPress',
   'TypeScript',
   'React',
   'Node.js',
@@ -153,6 +162,34 @@ const VERIFIED_STACK = [
   'Automação com Playwright',
   'PWA',
   'Deploy e operação em Vercel',
+  'Vibe Coding',
+];
+
+const FEATURED_SPECIALTIES = [
+  {
+    eyebrow: 'Plataformas e presença digital',
+    title: 'WordPress',
+    description:
+      'Experiência ampla na criação, personalização e evolução de sites e plataformas de conteúdo.',
+  },
+  {
+    eyebrow: 'Engenharia de software',
+    title: 'Desenvolvimento Full-Stack',
+    description:
+      'Aplicações, sistemas e produtos digitais construídos da interface à lógica e às integrações.',
+  },
+  {
+    eyebrow: 'Desenvolvimento com IA',
+    title: 'Vibe Coding',
+    description:
+      'Uso de IA para acelerar ideias, protótipos e implementações sem abrir mão de qualidade técnica.',
+  },
+  {
+    eyebrow: 'Eficiência operacional',
+    title: 'IA, automação e integrações',
+    description:
+      'Conexão entre ferramentas, APIs e processos para criar experiências e operações mais inteligentes.',
+  },
 ];
 
 export function OnePagePortfolio({
@@ -284,8 +321,8 @@ export function OnePagePortfolio({
           {/* Quiet utility strip */}
           <div className="mb-10 border-b border-slate-100 pb-4 dark:border-white/[0.06]">
             <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Netto Farias · Desenvolvedor Full-Stack | Inteligência Artificial |
-              Automação e Arquitetura de Soluções Digitais
+              Netto Farias · Full-Stack | WordPress | Inteligência Artificial |
+              Vibe Coding e Automação
             </p>
           </div>
 
@@ -300,8 +337,8 @@ export function OnePagePortfolio({
                 Netto Farias
               </p>
               <p className="mt-1 text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400 sm:text-sm">
-                Desenvolvedor Full-Stack | Inteligência Artificial | Automação e
-                Arquitetura de Soluções Digitais
+                Desenvolvimento Full-Stack | WordPress | Inteligência Artificial
+                e Vibe Coding | Automação
               </p>
 
               <h1 className="mt-4 font-display text-[clamp(2rem,3.5vw,3.1rem)] font-bold leading-[1.12] tracking-tight text-slate-950 dark:text-white [text-wrap:balance]">
@@ -314,14 +351,16 @@ export function OnePagePortfolio({
                   <strong className="font-semibold text-slate-900 dark:text-white">
                     Netto Farias
                   </strong>
-                  , desenvolvedor Full-Stack com atuação em arquitetura de
-                  aplicações, inteligência artificial, integrações e automação
-                  de processos.
+                  , desenvolvedor Full-Stack com vasta experiência em
+                  WordPress e atuação em arquitetura de aplicações,
+                  inteligência artificial, Vibe Coding, integrações e
+                  automação de processos.
                 </p>
                 <p>
-                  Desenvolvo soluções digitais de ponta a ponta, conectando
-                  visão de negócio, tecnologia e execução para transformar
-                  necessidades reais em aplicações funcionais.
+                  Desenvolvo desde sites e plataformas WordPress até sistemas
+                  e aplicações personalizadas. Combino engenharia de software
+                  com desenvolvimento assistido por IA para transformar
+                  necessidades reais em soluções funcionais.
                 </p>
                 <p>
                   Atuo de forma independente e também como parceiro técnico de
@@ -367,7 +406,7 @@ export function OnePagePortfolio({
                 <div className="overflow-hidden rounded-xl border border-slate-200/70 bg-slate-100 dark:border-white/[0.06] dark:bg-[#0B0F17]">
                   <img
                     src="/images/netto-farias.png"
-                    alt="Fotografia de Netto Farias, desenvolvedor Full-Stack, especialista em inteligência artificial e automação"
+                    alt="Fotografia de Netto Farias, desenvolvedor Full-Stack com experiência em WordPress, inteligência artificial e automação"
                     className="aspect-square w-full object-cover object-center"
                   />
                 </div>
@@ -379,11 +418,53 @@ export function OnePagePortfolio({
                     ·
                   </span>
                   <span>
-                    Arquitetura de Software, IA e Soluções Digitais
+                    Full-Stack, WordPress e desenvolvimento com IA
                   </span>
                 </figcaption>
               </figure>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* ESPECIALIDADES EM DESTAQUE — POSICIONAMENTO IMEDIATO */}
+      <section
+        aria-label="Principais especialidades profissionais"
+        className="border-b border-slate-200/80 bg-[#FAFBFD] dark:border-white/[0.08] dark:bg-[#0B0F17]"
+      >
+        <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 lg:py-11">
+          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
+                Especialidades em evidência
+              </p>
+              <h2 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white sm:text-xl">
+                Diferentes formas de transformar ideias em soluções digitais
+              </h2>
+            </div>
+            <p className="max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              Experiência em plataformas consolidadas, engenharia de software e
+              desenvolvimento acelerado com inteligência artificial.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {FEATURED_SPECIALTIES.map((specialty, index) => (
+              <article
+                key={specialty.title}
+                className="border-t border-slate-200 pt-4 dark:border-white/10"
+              >
+                <span className="font-mono text-[10px] font-semibold tracking-wide text-blue-600 dark:text-blue-400">
+                  0{index + 1} / {specialty.eyebrow}
+                </span>
+                <h3 className="mt-2 font-display text-base font-bold text-slate-950 dark:text-white">
+                  {specialty.title}
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {specialty.description}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -404,21 +485,24 @@ export function OnePagePortfolio({
 
             <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
               <p>
-                Minha atuação combina desenvolvimento de software, visão de
-                produto e aplicação prática de inteligência artificial.
+                Minha atuação combina desenvolvimento Full-Stack, vasta
+                experiência com WordPress e aplicação prática de inteligência
+                artificial. Também utilizo Vibe Coding para acelerar a
+                experimentação e a construção de soluções digitais.
               </p>
               <p>
-                Trabalho na construção de soluções digitais que exigem mais do
-                que uma interface: envolvem regras de negócio, arquitetura,
-                integração entre serviços, organização de dados, automação e
-                experiência de utilização.
+                Trabalho tanto na criação e evolução de sites e plataformas
+                WordPress quanto no desenvolvimento de sistemas e aplicações
+                sob medida. As entregas podem envolver regras de negócio,
+                arquitetura, integrações, dados, automação e experiência de
+                utilização.
               </p>
               <p>
-                Tenho interesse especial em transformar processos complexos em
-                aplicações organizadas, funcionais e escaláveis, utilizando
-                tecnologias modernas e inteligência artificial como parte da
-                solução. Posso atuar desde a concepção técnica de um projeto até
-                sua implementação, integração, manutenção e evolução.
+                Utilizo ferramentas de IA como parceiras no processo de
+                desenvolvimento — da concepção e prototipação à implementação —
+                mantendo atenção à arquitetura, legibilidade, validação e
+                evolução do software. Posso atuar desde a definição técnica até
+                a publicação, integração e manutenção da solução.
               </p>
             </div>
           </div>
@@ -710,14 +794,14 @@ export function OnePagePortfolio({
               Competências aplicadas em arquitetura, desenvolvimento e IA
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Capacidades técnicas sustentadas diretamente pelas soluções
-              desenvolvidas e publicadas no portfólio, mantendo foco em clareza
-              arquitetural e entrega funcional.
+              Competências que conectam plataformas de conteúdo, engenharia
+              de software e inteligência artificial — aplicadas de acordo com
+              o problema e os objetivos de cada projeto.
             </p>
 
             <div className="mt-8 border-t border-slate-200/80 pt-6 dark:border-white/[0.08]">
               <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                Tecnologias comprovadas nos projetos documentados
+                Tecnologias, plataformas e abordagens de desenvolvimento
               </p>
               <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-slate-600 dark:text-slate-400">
                 {VERIFIED_STACK.map((tech, idx) => (
