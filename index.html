@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="pt-BR" class="dark">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Netto Farias — Desenvolvedor Full-Stack | Soluções Digitais, IA e Automação</title>
-    <meta name="description" content="Portfólio profissional de Netto Farias. Transformo necessidades de negócios em aplicações, sistemas, integrações e experiências digitais funcionais." />
-    <meta property="og:title" content="Netto Farias — Desenvolvedor Full-Stack | Soluções Digitais, IA e Automação" />
-    <meta property="og:description" content="Portfólio profissional de Netto Farias. Sistemas empresariais, integrações com APIs, automações e aplicações com inteligência artificial." />
+    <title>Netto Farias — Desenvolvedor Full-Stack | IA, Automação e Arquitetura de Soluções Digitais</title>
+    <meta name="description" content="Portfólio profissional de Netto Farias, desenvolvedor Full-Stack com atuação em arquitetura de aplicações, inteligência artificial aplicada, integrações e automação de processos para empresas e agências." />
+    <meta property="og:title" content="Netto Farias — Desenvolvedor Full-Stack | IA, Automação e Arquitetura de Soluções Digitais" />
+    <meta property="og:description" content="Transformo desafios de negócio em soluções digitais funcionais. Desenvolvimento Full-Stack, arquitetura de sistemas, IA aplicada e parceria técnica para empresas e agências." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,18 +16,17 @@
       (function () {
         try {
           var saved = localStorage.getItem('nf-theme');
-          if (saved === 'light') {
-            document.documentElement.classList.remove('dark');
-          } else {
+          if (saved === 'dark') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 dark:bg-[#06080D] dark:text-slate-100 antialiased selection:bg-blue-600/20 selection:text-blue-400">
+  <body class="bg-[#FAFBFD] text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 antialiased selection:bg-blue-600/15 selection:text-blue-700 dark:selection:text-blue-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

@@ -22,9 +22,9 @@ import {
   formatPtBrDate,
   formatPtBrDateTime,
   getDeployStateLabel,
+  getProjectDemoUrl,
   getProjectDisplayTitle,
   isDemoPubliclyAccessible,
-  sanitizeExternalHref,
 } from '../utils/projectHelpers.ts';
 
 interface ProjectsPageProps {
@@ -65,6 +65,7 @@ export function ProjectsPage({
         const haystack = [
           getProjectDisplayTitle(p),
           p.technical.name,
+          p.editorial.valueProposition || '',
           p.editorial.summary || '',
           p.technical.detectedDescription || '',
           p.technical.framework || '',
@@ -83,38 +84,38 @@ export function ProjectsPage({
     <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
       {/* Header */}
       <div className="border-b border-slate-200/80 pb-8 dark:border-white/[0.08]">
-        <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
-          Catálogo completo e transparente
+        <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
+          Portfólio de produtos e sistemas
         </p>
         <div className="mt-2 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <h1 className="font-display text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
-              Projetos e Sistemas
+            <h1 className="font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+              Projetos e Soluções
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              Visão transparente dos projetos em operação, ferramentas próprias,
-              sistemas de clientes e experimentos — com status real de deploy e
-              acessibilidade verificada.
+              Explore cada produto pela página de apresentação comercial antes
+              de acessar a aplicação — com status real de produção e filtros
+              por segmento.
             </p>
           </div>
 
-          <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#0B0F17] shrink-0 self-start md:self-auto">
+          <div className="flex items-center gap-1 self-start rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10 dark:bg-[#111827] md:self-auto shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 viewMode === 'grid'
                   ? 'bg-blue-600 text-white'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
-              <span>Grade</span>
+              <span>Vitrine</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 viewMode === 'table'
                   ? 'bg-blue-600 text-white'
                   : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
@@ -126,27 +127,25 @@ export function ProjectsPage({
           </div>
         </div>
 
-        {/* Sync Status Notice */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border border-slate-200/90 bg-white px-4 py-3 text-xs dark:border-white/[0.08] dark:bg-[#0B0F17]">
+        {/* Quiet catalog meta line */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200/80 bg-white px-4 py-3 text-xs dark:border-white/[0.08] dark:bg-[#111827]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-600 dark:text-slate-300">
             <span>
-              Modo:{' '}
+              Catálogo:{' '}
               <strong className="font-semibold text-slate-950 dark:text-white">
                 {syncMeta?.mode === 'vercel_api'
-                  ? 'Sincronização integral via API da Vercel'
-                  : 'Catálogo inicial verificado (12 referências)'}
+                  ? 'Sincronizado via API oficial da Vercel'
+                  : '12 projetos iniciais verificados'}
               </strong>
             </span>
             <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums">
-              Total listado: {filtered.length} de {projects.length}
+            <span className="tabular-nums">
+              Exibindo {filtered.length} de {projects.length}
             </span>
             {syncMeta?.lastSyncAt && (
               <>
                 <span aria-hidden="true">·</span>
-                <span>
-                  Última sincronização: {formatPtBrDateTime(syncMeta.lastSyncAt)}
-                </span>
+                <span>Atualizado em {formatPtBrDateTime(syncMeta.lastSyncAt)}</span>
               </>
             )}
           </div>
@@ -155,9 +154,9 @@ export function ProjectsPage({
             <button
               type="button"
               onClick={() => onNavigate('/admin')}
-              className="font-semibold text-blue-600 transition-colors hover:text-blue-500 dark:text-blue-400 whitespace-nowrap"
+              className="font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 whitespace-nowrap"
             >
-              Configurar VERCEL_TOKEN na curadoria →
+              Gerenciar curadoria →
             </button>
           )}
         </div>
@@ -172,9 +171,9 @@ export function ProjectsPage({
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Buscar por nome, domínio, framework, repositório ou descrição..."
+              placeholder="Buscar por nome, segmento, problema ou domínio..."
               aria-label="Buscar projetos"
-              className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#111827] dark:text-white"
             />
           </div>
 
@@ -183,7 +182,7 @@ export function ProjectsPage({
               value={status}
               onChange={(e) => setStatus(e.target.value as 'all' | EditorialStatus)}
               aria-label="Filtrar por status de desenvolvimento"
-              className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-slate-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#111827] dark:text-slate-100"
             >
               <option value="all">Todos os status</option>
               {ALL_STATUSES.map((st) => (
@@ -199,7 +198,7 @@ export function ProjectsPage({
               value={origin}
               onChange={(e) => setOrigin(e.target.value as 'all' | ProjectOrigin)}
               aria-label="Filtrar por origem do projeto"
-              className="h-11 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-slate-100"
+              className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-800 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#111827] dark:text-slate-100"
             >
               <option value="all">Todas as origens</option>
               {ALL_ORIGINS.map((orig) => (
@@ -215,14 +214,14 @@ export function ProjectsPage({
         <div
           role="tablist"
           aria-label="Filtrar por categoria"
-          className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200/80 bg-white p-1.5 dark:border-white/[0.08] dark:bg-[#0B0F17]"
+          className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200/80 bg-white p-1.5 dark:border-white/[0.08] dark:bg-[#111827]"
         >
           <button
             type="button"
             role="tab"
             aria-selected={category === 'all'}
             onClick={() => setCategory('all')}
-            className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
               category === 'all'
                 ? 'bg-blue-600 text-white'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
@@ -239,7 +238,7 @@ export function ProjectsPage({
                 role="tab"
                 aria-selected={category === cat}
                 onClick={() => setCategory(cat)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   category === cat
                     ? 'bg-blue-600 text-white'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
@@ -254,17 +253,17 @@ export function ProjectsPage({
 
       {/* Content Area */}
       {loading ? (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, idx) => (
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
+          {Array.from({ length: 4 }).map((_, idx) => (
             <div
               key={idx}
-              className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#0B0F17]"
+              className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/[0.08] dark:bg-[#111827]"
             />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="mt-10 rounded-xl border border-slate-200 bg-white p-10 text-center dark:border-white/[0.08] dark:bg-[#0B0F17]">
-          <p className="font-display text-base font-semibold text-slate-900 dark:text-white">
+        <div className="studio-card-shadow mt-10 rounded-2xl border border-slate-200 bg-white p-10 text-center dark:border-white/[0.08] dark:bg-[#111827]">
+          <p className="font-display text-base font-bold text-slate-900 dark:text-white">
             Nenhum projeto encontrado com os filtros aplicados.
           </p>
           <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
@@ -278,13 +277,13 @@ export function ProjectsPage({
               setStatus('all');
               setOrigin('all');
             }}
-            className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-500"
+            className="mt-4 inline-flex min-h-[42px] items-center rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
           >
             Limpar filtros
           </button>
         </div>
       ) : viewMode === 'grid' ? (
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-2">
           {filtered.map((proj) => (
             <ProjectCard
               key={proj.key}
@@ -295,24 +294,22 @@ export function ProjectsPage({
           ))}
         </div>
       ) : (
-        <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#0B0F17]">
+        <div className="studio-card-shadow mt-8 overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-white/[0.08] dark:bg-[#111827]">
           <table className="w-full min-w-[820px] border-collapse text-left text-xs">
             <thead>
               <tr className="border-b border-slate-200 text-slate-500 dark:border-white/[0.08] dark:text-slate-400">
-                <th className="px-4 py-3 font-medium">Projeto / Origem</th>
-                <th className="px-4 py-3 font-medium">Categoria</th>
-                <th className="px-4 py-3 font-medium">Framework / Repo</th>
-                <th className="px-4 py-3 font-medium">Deploy</th>
-                <th className="px-4 py-3 font-medium">Status</th>
-                <th className="px-4 py-3 font-medium text-right">Ações</th>
+                <th className="px-5 py-3.5 font-semibold">Projeto / Domínio</th>
+                <th className="px-5 py-3.5 font-semibold">Categoria</th>
+                <th className="px-5 py-3.5 font-semibold">Stack / Repo</th>
+                <th className="px-5 py-3.5 font-semibold">Deploy</th>
+                <th className="px-5 py-3.5 font-semibold">Status</th>
+                <th className="px-5 py-3.5 text-right font-semibold">Ações</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-white/[0.06]">
               {filtered.map((proj) => {
                 const demoOk = isDemoPubliclyAccessible(proj);
-                const href = proj.technical.primaryUrl
-                  ? sanitizeExternalHref(proj.technical.primaryUrl)
-                  : null;
+                const href = getProjectDemoUrl(proj);
                 const isSso =
                   proj.technical.publicAccess === 'SSO_PROTECTED' ||
                   proj.technical.publicAccess === 'AUTH_REQUIRED';
@@ -322,11 +319,11 @@ export function ProjectsPage({
                     key={proj.key}
                     className="transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.02]"
                   >
-                    <td className="px-4 py-3.5">
+                    <td className="px-5 py-4">
                       <button
                         type="button"
                         onClick={() => onOpenCaseStudy(proj.slug)}
-                        className="font-display text-sm font-semibold text-slate-950 hover:text-blue-600 dark:text-white dark:hover:text-blue-400 text-left"
+                        className="text-left font-display text-sm font-bold text-slate-950 hover:text-blue-600 dark:text-white dark:hover:text-blue-400"
                       >
                         {getProjectDisplayTitle(proj)}
                       </button>
@@ -334,43 +331,43 @@ export function ProjectsPage({
                         {proj.technical.name} · {proj.technical.domains[0] || 'sem domínio'}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+                    <td className="px-5 py-4 text-slate-700 dark:text-slate-300">
                       {CATEGORY_LABELS[proj.editorial.category]}
                     </td>
-                    <td className="px-4 py-3.5 font-mono text-slate-600 dark:text-slate-300">
-                      <div>{proj.technical.framework || 'Não informado'}</div>
+                    <td className="px-5 py-4 font-mono text-slate-600 dark:text-slate-300">
+                      <div>{proj.technical.framework || 'Web App'}</div>
                       {proj.technical.gitRepo && (
                         <div className="text-[11px] text-slate-400">
                           {proj.technical.gitRepo.repo}
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 font-mono tabular-nums text-slate-600 dark:text-slate-300">
+                    <td className="px-5 py-4 font-mono tabular-nums text-slate-600 dark:text-slate-300">
                       <div>{getDeployStateLabel(proj.technical.latestDeployment?.state)}</div>
                       <div className="text-[11px] text-slate-400">
                         {formatPtBrDate(proj.technical.updatedAt)}
                       </div>
                     </td>
-                    <td className="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+                    <td className="px-5 py-4 text-slate-700 dark:text-slate-300">
                       {EDITORIAL_STATUS_LABELS[proj.editorial.editorialStatus]}
                     </td>
-                    <td className="px-4 py-3.5 text-right">
+                    <td className="px-5 py-4 text-right">
                       <div className="inline-flex items-center gap-2">
                         <button
                           type="button"
                           onClick={() => onOpenCaseStudy(proj.slug)}
-                          className="rounded-md border border-slate-200 px-2.5 py-1.5 font-medium text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5 whitespace-nowrap"
+                          className="rounded-lg border border-slate-200 px-3 py-1.5 font-semibold text-slate-700 hover:bg-slate-100 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5 whitespace-nowrap"
                         >
-                          Estudo
+                          Conhecer projeto
                         </button>
                         {demoOk && href ? (
                           <a
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-md bg-blue-600 px-2.5 py-1.5 font-medium text-white hover:bg-blue-500 whitespace-nowrap"
+                            className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-1.5 font-semibold text-white hover:bg-blue-700 whitespace-nowrap"
                           >
-                            <span>Demo</span>
+                            <span>Acessar</span>
                             <ArrowUpRight className="h-3 w-3" />
                           </a>
                         ) : isSso ? (

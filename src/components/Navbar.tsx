@@ -1,69 +1,75 @@
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
-export type RoutePath =
-  | '/'
-  | '/projetos'
-  | '/servicos'
-  | '/sobre'
-  | '/contato'
-  | '/admin';
+export type SectionAnchor =
+  | 'inicio'
+  | 'apresentacao'
+  | 'servicos'
+  | 'projetos'
+  | 'competencias'
+  | 'contato';
 
 interface NavbarProps {
   currentPath: string;
-  onNavigate: (path: string) => void;
+  activeSection: SectionAnchor;
+  onNavigateSection: (section: SectionAnchor) => void;
 }
 
-const NAV_ITEMS: { label: string; path: RoutePath }[] = [
-  { label: 'Início', path: '/' },
-  { label: 'Projetos', path: '/projetos' },
-  { label: 'Serviços', path: '/servicos' },
-  { label: 'Sobre', path: '/sobre' },
-  { label: 'Contato', path: '/contato' },
+const NAV_ITEMS: { label: string; section: SectionAnchor }[] = [
+  { label: 'Início', section: 'inicio' },
+  { label: 'Sobre', section: 'apresentacao' },
+  { label: 'Serviços', section: 'servicos' },
+  { label: 'Projetos', section: 'projetos' },
+  { label: 'Contato', section: 'contato' },
 ];
 
-export function Navbar({ currentPath, onNavigate }: NavbarProps) {
+export function Navbar({
+  currentPath,
+  activeSection,
+  onNavigateSection,
+}: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isActive = (itemPath: RoutePath) => {
-    if (itemPath === '/') return currentPath === '/';
-    return currentPath === itemPath || currentPath.startsWith(`${itemPath}/`);
+  const handleAnchorClick = (section: SectionAnchor) => {
+    setMobileOpen(false);
+    onNavigateSection(section);
   };
 
-  const handleLinkClick = (path: string) => {
-    setMobileOpen(false);
-    onNavigate(path);
-  };
+  const isOnHome = currentPath !== '/admin';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-slate-50/85 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#06080D]/85">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-3.5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-white/[0.08] dark:bg-[#0B0F17]/90">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-4 py-4 sm:px-6">
         {/* Zone 1: Single-line Wordmark */}
         <a
-          href="/"
+          href="#inicio"
           onClick={(e) => {
             e.preventDefault();
-            handleLinkClick('/');
+            handleAnchorClick('inicio');
           }}
-          className="font-display text-lg font-semibold tracking-tight text-slate-950 transition-colors hover:text-blue-600 dark:text-white dark:hover:text-blue-400 whitespace-nowrap shrink-0"
+          className="font-display text-lg font-bold tracking-tight text-slate-950 transition-colors hover:text-blue-600 dark:text-white dark:hover:text-blue-400 whitespace-nowrap shrink-0"
         >
           Netto Farias
         </a>
 
-        {/* Zone 2: 5 concise single-line text links */}
+        {/* Zone 2: 5 concise single-line section links */}
         <nav
           aria-label="Navegação principal"
-          className="hidden items-center gap-7 md:flex"
+          className="hidden items-center gap-8 md:flex"
         >
           {NAV_ITEMS.map((item) => {
-            const active = isActive(item.path);
+            const active =
+              isOnHome &&
+              (activeSection === item.section ||
+                (item.section === 'projetos' &&
+                  activeSection === 'competencias'));
             return (
               <a
-                key={item.path}
-                href={item.path}
+                key={item.section}
+                href={`#${item.section}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleLinkClick(item.path);
+                  handleAnchorClick(item.section);
                 }}
                 className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
@@ -75,7 +81,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 {active && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[15px] h-px bg-blue-600 dark:bg-blue-400"
+                    className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-blue-600 dark:bg-blue-400"
                   />
                 )}
               </a>
@@ -87,10 +93,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={() => handleLinkClick('/contato')}
-            className="hidden rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 sm:inline-flex whitespace-nowrap shrink-0"
+            onClick={() => handleAnchorClick('contato')}
+            className="hidden rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 sm:inline-flex whitespace-nowrap shrink-0"
           >
-            Solicitar projeto
+            Conversar sobre um projeto
           </button>
 
           <button
@@ -98,7 +104,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:text-slate-200 dark:hover:bg-white/5 md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:bg-slate-100 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -110,14 +116,18 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
         <div className="border-t border-slate-200 bg-white px-4 py-4 dark:border-white/[0.08] dark:bg-[#0B0F17] md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Navegação móvel">
             {NAV_ITEMS.map((item) => {
-              const active = isActive(item.path);
+              const active =
+                isOnHome &&
+                (activeSection === item.section ||
+                  (item.section === 'projetos' &&
+                    activeSection === 'competencias'));
               return (
                 <a
-                  key={item.path}
-                  href={item.path}
+                  key={item.section}
+                  href={`#${item.section}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkClick(item.path);
+                    handleAnchorClick(item.section);
                   }}
                   className={`flex min-h-[44px] items-center rounded-lg px-3 text-sm font-medium transition-colors ${
                     active
@@ -131,10 +141,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             })}
             <button
               type="button"
-              onClick={() => handleLinkClick('/contato')}
-              className="mt-3 min-h-[44px] w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500"
+              onClick={() => handleAnchorClick('contato')}
+              className="mt-3 min-h-[44px] w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
             >
-              Solicitar projeto
+              Conversar sobre um projeto
             </button>
           </nav>
         </div>

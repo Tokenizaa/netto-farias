@@ -17,6 +17,7 @@ export interface AdminAuthRecord {
 }
 
 export interface StoreState {
+  catalogVersion?: number;
   vercelCache: {
     projects: VercelTechnicalData[];
     mode: 'vercel_api' | 'verified_seed';
@@ -34,6 +35,9 @@ export interface StoreState {
   adminAuth: AdminAuthRecord;
 }
 
+const CURRENT_CATALOG_VERSION = 4;
+const EXCLUDED_PROJECT_NAMES = new Set(['defesai-shop', 'defesai_shop', 'defesaishop']);
+
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const STORE_PATH = path.join(DATA_DIR, 'portfolio-store.json');
 const FALLBACK_TMP_PATH = '/tmp/nf-portfolio-store.json';
@@ -48,6 +52,7 @@ function createInitialState(): StoreState {
   }
 
   return {
+    catalogVersion: CURRENT_CATALOG_VERSION,
     vercelCache: {
       projects,
       mode: 'verified_seed',
@@ -63,7 +68,8 @@ function createInitialState(): StoreState {
       whatsapp: process.env.CONTACT_WHATSAPP || '',
       linkedin: process.env.CONTACT_LINKEDIN || '',
       github: process.env.CONTACT_GITHUB || '',
-      availabilityNote: 'Disponível para novos projetos, consultorias técnicas e parcerias white label.',
+      availabilityNote:
+        'Disponível para contratação independente em projetos específicos, demandas recorrentes, integrações e parceria técnica com agências e equipes de produto.',
       location: 'Brasil · Atendimento remoto nacional e internacional',
       autoSyncIntervalMinutes: 0,
     },
@@ -87,6 +93,11 @@ function ensureDirWritable(dir: string): boolean {
   }
 }
 
+export function isExcludedProjectName(name: string): boolean {
+  const normalized = name.trim().toLowerCase();
+  return EXCLUDED_PROJECT_NAMES.has(normalized) || normalized.includes('defesai-shop');
+}
+
 export function loadStore(): StoreState {
   if (memoryState) {
     return memoryState;
@@ -99,8 +110,37 @@ export function loadStore(): StoreState {
         const raw = fs.readFileSync(p, 'utf8');
         const parsed = JSON.parse(raw) as Partial<StoreState>;
         const base = createInitialState();
+
+        const isOutdatedSeed =
+          (parsed.catalogVersion ?? 0) < CURRENT_CATALOG_VERSION &&
+          parsed.vercelCache?.mode !== 'vercel_api';
+
+        if (isOutdatedSeed) {
+          // Upgrade cleanly to the 13-project captured catalog while keeping user settings, messages, and admin auth
+          memoryState = {
+            ...base,
+            siteSettings: {
+              ...base.siteSettings,
+              ...(parsed.siteSettings || {}),
+            },
+            contactMessages: Array.isArray(parsed.contactMessages)
+              ? parsed.contactMessages
+              : [],
+            adminAuth: parsed.adminAuth || {},
+          };
+          activeStoreFile = p;
+          saveStore(memoryState);
+          return memoryState;
+        }
+
+        const vercelCache = parsed.vercelCache || base.vercelCache;
+        vercelCache.projects = vercelCache.projects.filter(
+          (proj) => !isExcludedProjectName(proj.name)
+        );
+
         memoryState = {
-          vercelCache: parsed.vercelCache || base.vercelCache,
+          catalogVersion: CURRENT_CATALOG_VERSION,
+          vercelCache,
           editorial: { ...base.editorial, ...(parsed.editorial || {}) },
           siteSettings: {
             ...base.siteSettings,
@@ -149,56 +189,64 @@ export function getMergedProjects(options?: {
   const store = loadStore();
   const includeHidden = options?.includeHidden ?? false;
 
-  const merged: MergedProject[] = store.vercelCache.projects.map((tech) => {
-    const ed = store.editorial[tech.key];
-    if (ed) {
+  const merged: MergedProject[] = store.vercelCache.projects
+    .filter((tech) => !isExcludedProjectName(tech.name))
+    .map((tech) => {
+      const ed = store.editorial[tech.key];
+      if (ed) {
+        return {
+          key: tech.key,
+          slug: ed.slug,
+          technical: tech,
+          editorial: {
+            landingPagePublished: true,
+            isPublicDemo: tech.publicAccess === 'PUBLIC',
+            demoUrl: ed.demoUrl || tech.primaryUrl || undefined,
+            ...ed,
+          },
+        };
+      }
+
+      const fallbackSlug = tech.name
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+
+      const defaultEd: EditorialProjectData = {
+        key: tech.key,
+        slug: fallbackSlug || tech.key,
+        category: 'aplicacoes_web',
+        editorialStatus:
+          tech.publicAccess === 'SSO_PROTECTED' || tech.publicAccess === 'AUTH_REQUIRED'
+            ? 'privado'
+            : 'em_desenvolvimento',
+        origin: 'proprio',
+        accentTone: 'blue',
+        demoUrl: tech.primaryUrl || undefined,
+        isPublicDemo: tech.publicAccess === 'PUBLIC',
+        landingPagePublished: true,
+        visible: true,
+        featured: false,
+        hasCaseStudy: false,
+        displayOrder: 999,
+        media: [],
+        needsEditorialDetails: true,
+        updatedAt: new Date().toISOString(),
+      };
+
       return {
         key: tech.key,
-        slug: ed.slug,
+        slug: defaultEd.slug,
         technical: tech,
-        editorial: ed,
+        editorial: defaultEd,
       };
-    }
-
-    const fallbackSlug = tech.name
-      .toLowerCase()
-      .replace(/[^a-z0-9-]+/g, '-')
-      .replace(/(^-|-$)/g, '');
-
-    const defaultEd: EditorialProjectData = {
-      key: tech.key,
-      slug: fallbackSlug || tech.key,
-      category: 'aplicacoes_web',
-      editorialStatus:
-        tech.publicAccess === 'SSO_PROTECTED' || tech.publicAccess === 'AUTH_REQUIRED'
-          ? 'privado'
-          : 'em_desenvolvimento',
-      origin: 'proprio',
-      visible: true,
-      featured: false,
-      hasCaseStudy: false,
-      displayOrder: 999,
-      media: [],
-      needsEditorialDetails: true,
-      updatedAt: new Date().toISOString(),
-    };
-
-    return {
-      key: tech.key,
-      slug: defaultEd.slug,
-      technical: tech,
-      editorial: defaultEd,
-    };
-  });
+    });
 
   const filtered = includeHidden
     ? merged
     : merged.filter((item) => item.editorial.visible);
 
   return filtered.sort((a, b) => {
-    if (a.editorial.featured !== b.editorial.featured) {
-      return a.editorial.featured ? -1 : 1;
-    }
     if (a.editorial.displayOrder !== b.editorial.displayOrder) {
       return a.editorial.displayOrder - b.editorial.displayOrder;
     }
@@ -206,6 +254,22 @@ export function getMergedProjects(options?: {
     const bTime = b.technical.updatedAt ?? 0;
     return bTime - aTime;
   });
+}
+
+export function findProjectBySlugOrAlias(
+  projects: MergedProject[],
+  slugOrName: string
+): MergedProject | null {
+  const target = slugOrName.trim().toLowerCase();
+  if (!target) return null;
+  return (
+    projects.find(
+      (p) =>
+        p.slug.toLowerCase() === target ||
+        p.technical.name.toLowerCase() === target ||
+        (p.editorial.aliases || []).some((a) => a.toLowerCase() === target)
+    ) || null
+  );
 }
 
 export function getSyncMetadata(): SyncMetadata {

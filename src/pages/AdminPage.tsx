@@ -20,6 +20,7 @@ import {
   type ContactSubmission,
   type EditorialStatus,
   type MergedProject,
+  type ProductAccentTone,
   type ProjectCategory,
   type ProjectMediaItem,
   type ProjectOrigin,
@@ -85,11 +86,13 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [draftTitle, setDraftTitle] = useState('');
   const [draftSlug, setDraftSlug] = useState('');
+  const [draftValueProposition, setDraftValueProposition] = useState('');
   const [draftSummary, setDraftSummary] = useState('');
   const [draftProblem, setDraftProblem] = useState('');
   const [draftSolution, setDraftSolution] = useState('');
   const [draftArchitecture, setDraftArchitecture] = useState('');
   const [draftFeatures, setDraftFeatures] = useState('');
+  const [draftBenefits, setDraftBenefits] = useState('');
   const [draftTechnologies, setDraftTechnologies] = useState('');
   const [draftRole, setDraftRole] = useState('');
   const [draftResults, setDraftResults] = useState('');
@@ -98,6 +101,14 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
   const [draftStatus, setDraftStatus] =
     useState<EditorialStatus>('em_desenvolvimento');
   const [draftOrigin, setDraftOrigin] = useState<ProjectOrigin>('proprio');
+  const [draftAccentTone, setDraftAccentTone] =
+    useState<ProductAccentTone>('blue');
+  const [draftCoverImage, setDraftCoverImage] = useState('');
+  const [draftDemoUrl, setDraftDemoUrl] = useState('');
+  const [draftRequiresLogin, setDraftRequiresLogin] = useState(false);
+  const [draftIsPublicDemo, setDraftIsPublicDemo] = useState(true);
+  const [draftLandingPagePublished, setDraftLandingPagePublished] =
+    useState(true);
   const [draftOrder, setDraftOrder] = useState(1);
   const [draftVisible, setDraftVisible] = useState(true);
   const [draftFeatured, setDraftFeatured] = useState(false);
@@ -264,6 +275,7 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
     setEditingKey(proj.key);
     setDraftTitle(proj.editorial.customTitle || proj.technical.detectedTitle || '');
     setDraftSlug(proj.editorial.slug);
+    setDraftValueProposition(proj.editorial.valueProposition || '');
     setDraftSummary(
       proj.editorial.summary || proj.technical.detectedDescription || ''
     );
@@ -271,12 +283,19 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
     setDraftSolution(proj.editorial.solution || '');
     setDraftArchitecture(proj.editorial.architecture || '');
     setDraftFeatures((proj.editorial.implementedFeatures || []).join('\n'));
+    setDraftBenefits((proj.editorial.benefits || []).join('\n'));
     setDraftTechnologies((proj.editorial.technologies || []).join(', '));
     setDraftRole(proj.editorial.myRole || '');
     setDraftResults(proj.editorial.resultsEvidence || '');
     setDraftCategory(proj.editorial.category);
     setDraftStatus(proj.editorial.editorialStatus);
     setDraftOrigin(proj.editorial.origin);
+    setDraftAccentTone(proj.editorial.accentTone || 'blue');
+    setDraftCoverImage(proj.editorial.coverImage || '');
+    setDraftDemoUrl(proj.editorial.demoUrl || proj.technical.primaryUrl || '');
+    setDraftRequiresLogin(Boolean(proj.editorial.requiresLogin));
+    setDraftIsPublicDemo(proj.editorial.isPublicDemo !== false);
+    setDraftLandingPagePublished(proj.editorial.landingPagePublished !== false);
     setDraftOrder(proj.editorial.displayOrder ?? 1);
     setDraftVisible(proj.editorial.visible);
     setDraftFeatured(proj.editorial.featured);
@@ -301,11 +320,16 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
           body: JSON.stringify({
             customTitle: draftTitle,
             slug: draftSlug,
+            valueProposition: draftValueProposition,
             summary: draftSummary,
             problem: draftProblem,
             solution: draftSolution,
             architecture: draftArchitecture,
             implementedFeatures: draftFeatures
+              .split('\n')
+              .map((s) => s.trim())
+              .filter(Boolean),
+            benefits: draftBenefits
               .split('\n')
               .map((s) => s.trim())
               .filter(Boolean),
@@ -318,6 +342,12 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
             category: draftCategory,
             editorialStatus: draftStatus,
             origin: draftOrigin,
+            accentTone: draftAccentTone,
+            coverImage: draftCoverImage,
+            demoUrl: draftDemoUrl,
+            requiresLogin: draftRequiresLogin,
+            isPublicDemo: draftIsPublicDemo,
+            landingPagePublished: draftLandingPagePublished,
             displayOrder: Number(draftOrder) || 0,
             visible: draftVisible,
             featured: draftFeatured,
@@ -1237,37 +1267,123 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
                   </select>
                 </div>
 
-                <div className="flex flex-wrap items-end gap-4 pb-2 text-xs">
-                  <label className="inline-flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={draftVisible}
-                      onChange={(e) => setDraftVisible(e.target.checked)}
-                    />
-                    <span>Visível na vitrine</span>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    Tom visual da landing page
                   </label>
-                  <label className="inline-flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={draftFeatured}
-                      onChange={(e) => setDraftFeatured(e.target.checked)}
-                    />
-                    <span>Destaque</span>
+                  <select
+                    value={draftAccentTone}
+                    onChange={(e) =>
+                      setDraftAccentTone(e.target.value as ProductAccentTone)
+                    }
+                    className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                  >
+                    <option value="blue">Azul estúdio</option>
+                    <option value="indigo">Índigo técnico</option>
+                    <option value="emerald">Esmeralda comercial</option>
+                    <option value="amber">Âmbar marketplace</option>
+                    <option value="cyan">Ciano dados</option>
+                    <option value="slate">Grafite neutro</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-slate-200/80 bg-slate-50/70 p-3 text-xs dark:border-white/[0.08] dark:bg-[#06080D]">
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={draftVisible}
+                    onChange={(e) => setDraftVisible(e.target.checked)}
+                  />
+                  <span>Visível na vitrine</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={draftFeatured}
+                    onChange={(e) => setDraftFeatured(e.target.checked)}
+                  />
+                  <span>Destaque na Home</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={draftLandingPagePublished}
+                    onChange={(e) =>
+                      setDraftLandingPagePublished(e.target.checked)
+                    }
+                  />
+                  <span>Landing page publicada</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={draftHasCaseStudy}
+                    onChange={(e) => setDraftHasCaseStudy(e.target.checked)}
+                  />
+                  <span>Apresentação completa</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={draftIsPublicDemo}
+                    onChange={(e) => setDraftIsPublicDemo(e.target.checked)}
+                  />
+                  <span>Demonstração pública liberada</span>
+                </label>
+                <label className="inline-flex items-center gap-1.5">
+                  <input
+                    type="checkbox"
+                    checked={draftRequiresLogin}
+                    onChange={(e) => setDraftRequiresLogin(e.target.checked)}
+                  />
+                  <span>Abre na tela de login</span>
+                </label>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    URL da imagem de capa real (opcional)
                   </label>
-                  <label className="inline-flex items-center gap-1.5">
-                    <input
-                      type="checkbox"
-                      checked={draftHasCaseStudy}
-                      onChange={(e) => setDraftHasCaseStudy(e.target.checked)}
-                    />
-                    <span>Estudo de caso completo</span>
+                  <input
+                    type="text"
+                    value={draftCoverImage}
+                    onChange={(e) => setDraftCoverImage(e.target.value)}
+                    placeholder="https://... ou /src/assets/..."
+                    className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    URL da aplicação / demonstração
                   </label>
+                  <input
+                    type="text"
+                    value={draftDemoUrl}
+                    onChange={(e) => setDraftDemoUrl(e.target.value)}
+                    placeholder="https://..."
+                    className="mt-1 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 font-mono text-xs dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                  />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                  Descrição objetiva
+                  Proposta de valor (Hero da landing page)
+                </label>
+                <textarea
+                  rows={2}
+                  value={draftValueProposition}
+                  onChange={(e) => setDraftValueProposition(e.target.value)}
+                  placeholder="Frase forte explicando o ganho comercial do produto."
+                  className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-sm dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                  Resumo comercial do card
                 </label>
                 <textarea
                   rows={2}
@@ -1279,7 +1395,7 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                  1. Contexto e problema
+                  O problema que resolve
                 </label>
                 <textarea
                   rows={2}
@@ -1291,7 +1407,7 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
 
               <div>
                 <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                  2. Solução desenvolvida
+                  A solução desenvolvida
                 </label>
                 <textarea
                   rows={2}
@@ -1304,7 +1420,7 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                    3. Arquitetura
+                    Arquitetura e integrações
                   </label>
                   <textarea
                     rows={2}
@@ -1327,16 +1443,29 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
-                  4. Funcionalidades implementadas (uma por linha)
-                </label>
-                <textarea
-                  rows={3}
-                  value={draftFeatures}
-                  onChange={(e) => setDraftFeatures(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs dark:border-white/10 dark:bg-[#06080D] dark:text-white"
-                />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    Funcionalidades implementadas (uma por linha)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={draftFeatures}
+                    onChange={(e) => setDraftFeatures(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                    Benefícios práticos (um por linha)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={draftBenefits}
+                    onChange={(e) => setDraftBenefits(e.target.value)}
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                  />
+                </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">

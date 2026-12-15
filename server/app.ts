@@ -10,6 +10,7 @@ import {
   verifySessionToken,
 } from './auth.ts';
 import {
+  findProjectBySlugOrAlias,
   getMergedProjects,
   getPublicSiteSettings,
   getSyncMetadata,
@@ -23,6 +24,7 @@ import {
 } from './vercelService.ts';
 import type {
   EditorialStatus,
+  ProductAccentTone,
   ProjectCategory,
   ProjectOrigin,
 } from '../src/types/portfolio.ts';
@@ -50,6 +52,15 @@ const VALID_ORIGINS = new Set<ProjectOrigin>([
   'cliente',
   'experimento',
   'parceria',
+]);
+
+const VALID_ACCENTS = new Set<ProductAccentTone>([
+  'blue',
+  'indigo',
+  'emerald',
+  'amber',
+  'cyan',
+  'slate',
 ]);
 
 function isSafeMediaUrl(url: string): boolean {
@@ -100,14 +111,12 @@ export function createApiApp(): express.Express {
     });
   });
 
-  // Public single case study by slug
+  // Public single case study / landing page by slug or alias
   app.get('/api/projects/:slug', (req, res) => {
     const slug = String(req.params.slug || '').trim();
     const projects = getMergedProjects({ includeHidden: false });
-    const found = projects.find(
-      (p) => p.slug === slug || p.technical.name === slug
-    );
-    if (!found) {
+    const found = findProjectBySlugOrAlias(projects, slug);
+    if (!found || found.editorial.landingPagePublished === false) {
       res.status(404).json({ error: 'Projeto não encontrado.' });
       return;
     }
@@ -334,6 +343,9 @@ export function createApiApp(): express.Express {
     if (typeof body.customTitle === 'string') {
       next.customTitle = body.customTitle.trim() || undefined;
     }
+    if (typeof body.valueProposition === 'string') {
+      next.valueProposition = body.valueProposition.trim() || undefined;
+    }
     if (typeof body.summary === 'string') {
       next.summary = body.summary.trim() || undefined;
     }
@@ -354,6 +366,12 @@ export function createApiApp(): express.Express {
     }
     if (Array.isArray(body.implementedFeatures)) {
       next.implementedFeatures = body.implementedFeatures
+        .filter((x): x is string => typeof x === 'string')
+        .map((x) => x.trim())
+        .filter(Boolean);
+    }
+    if (Array.isArray(body.benefits)) {
+      next.benefits = body.benefits
         .filter((x): x is string => typeof x === 'string')
         .map((x) => x.trim())
         .filter(Boolean);
@@ -381,6 +399,31 @@ export function createApiApp(): express.Express {
       VALID_ORIGINS.has(body.origin as ProjectOrigin)
     ) {
       next.origin = body.origin as ProjectOrigin;
+    }
+    if (
+      typeof body.accentTone === 'string' &&
+      VALID_ACCENTS.has(body.accentTone as ProductAccentTone)
+    ) {
+      next.accentTone = body.accentTone as ProductAccentTone;
+    }
+    if (typeof body.coverImage === 'string') {
+      const trimmedCover = body.coverImage.trim();
+      next.coverImage =
+        trimmedCover && isSafeMediaUrl(trimmedCover) ? trimmedCover : undefined;
+    }
+    if (typeof body.demoUrl === 'string') {
+      const trimmedDemo = body.demoUrl.trim();
+      next.demoUrl =
+        trimmedDemo && isSafeMediaUrl(trimmedDemo) ? trimmedDemo : undefined;
+    }
+    if (typeof body.requiresLogin === 'boolean') {
+      next.requiresLogin = body.requiresLogin;
+    }
+    if (typeof body.isPublicDemo === 'boolean') {
+      next.isPublicDemo = body.isPublicDemo;
+    }
+    if (typeof body.landingPagePublished === 'boolean') {
+      next.landingPagePublished = body.landingPagePublished;
     }
     if (typeof body.visible === 'boolean') {
       next.visible = body.visible;

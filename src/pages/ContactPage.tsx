@@ -75,10 +75,10 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
   return (
     <main className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:py-16">
       <header className="border-b border-slate-200/80 pb-8 dark:border-white/[0.08]">
-        <p className="text-xs font-medium text-blue-600 dark:text-blue-400">
+        <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
           Contato comercial e técnico
         </p>
-        <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
           Vamos conversar sobre o seu projeto
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -90,12 +90,12 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
       <div className="mt-10 grid gap-10 lg:grid-cols-12">
         {/* Direct Channels */}
         <div className="space-y-4 lg:col-span-5">
-          <h2 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
+          <h2 className="font-display text-lg font-bold text-slate-950 dark:text-white">
             Canais diretos
           </h2>
 
-          <div className="divide-y divide-slate-200/80 rounded-xl border border-slate-200/90 bg-white dark:divide-white/[0.06] dark:border-white/[0.08] dark:bg-[#0B0F17]">
-            <div className="p-4">
+          <div className="studio-card-shadow divide-y divide-slate-100 rounded-2xl border border-slate-200/85 bg-white dark:divide-white/[0.06] dark:border-white/[0.08] dark:bg-[#111827]">
+            <div className="p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 WhatsApp
               </p>
@@ -104,7 +104,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
                 >
                   <MessageSquare className="h-4 w-4" />
                   <span>{contact?.whatsapp}</span>
@@ -117,14 +117,14 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
               )}
             </div>
 
-            <div className="p-4">
+            <div className="p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 E-mail
               </p>
               {emailHref ? (
                 <a
                   href={emailHref}
-                  className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
                 >
                   <Mail className="h-4 w-4" />
                   <span>{contact?.email}</span>
@@ -136,7 +136,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
               )}
             </div>
 
-            <div className="p-4">
+            <div className="p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 LinkedIn
               </p>
@@ -145,7 +145,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                   href={linkedinHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
                 >
                   <span className="truncate">{contact?.linkedin}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -157,7 +157,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
               )}
             </div>
 
-            <div className="p-4">
+            <div className="p-5">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 GitHub
               </p>
@@ -166,7 +166,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                   href={githubHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
+                  className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
                 >
                   <span className="truncate">{contact?.github}</span>
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -182,20 +182,20 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
 
         {/* Contact Form */}
         <div className="lg:col-span-7">
-          <div className="rounded-xl border border-slate-200/90 bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#0B0F17]">
-            <h2 className="font-display text-lg font-semibold text-slate-950 dark:text-white">
+          <div className="studio-card-shadow rounded-2xl border border-slate-200/85 bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111827]">
+            <h2 className="font-display text-lg font-bold text-slate-950 dark:text-white">
               Enviar mensagem
             </h2>
 
             {submitted ? (
-              <div className="mt-6 rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-5 text-sm text-emerald-800 dark:text-emerald-300">
+              <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-5 text-sm text-emerald-800 dark:text-emerald-300">
                 <div className="flex items-center gap-2 font-semibold">
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Mensagem registrada com sucesso</span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed">
-                  Obrigado pelo contato. Sua solicitação ficou registrada no painel
-                  administrativo para retorno.
+                  Obrigado pelo contato. Sua solicitação ficou registrada para
+                  retorno em breve.
                 </p>
                 <button
                   type="button"
@@ -218,7 +218,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Nome completo"
-                      className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFD] px-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
                     />
                   </div>
                   <div>
@@ -231,7 +231,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                       value={replyContact}
                       onChange={(e) => setReplyContact(e.target.value)}
                       placeholder="email@empresa.com ou (11) 99999-9999"
-                      className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFD] px-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
                     />
                   </div>
                 </div>
@@ -248,7 +248,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                           e.target.value as 'empresa' | 'agencia' | 'cliente'
                         )
                       }
-                      className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFD] px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
                     >
                       <option value="cliente">Cliente / Operação própria</option>
                       <option value="agencia">Agência Digital (White Label)</option>
@@ -263,8 +263,8 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                       type="text"
                       value={serviceInterest}
                       onChange={(e) => setServiceInterest(e.target.value)}
-                      placeholder="Ex: CRM, Integração, IA, Demonstração SSO"
-                      className="mt-1.5 h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                      placeholder="Ex: CRM, Integração, IA, Demonstração"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFD] px-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
                     />
                   </div>
                 </div>
@@ -279,7 +279,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Descreva o sistema, integração, prazo esperado ou projeto que deseja conhecer."
-                    className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50 p-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#06080D] dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#FAFBFD] p-3.5 text-sm text-slate-900 focus:border-blue-500 focus:bg-white focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
                   />
                 </div>
 
@@ -292,7 +292,7 @@ export function ContactPage({ contact, initialSubject }: ContactPageProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:opacity-60"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:opacity-60"
                 >
                   {submitting ? 'Enviando...' : 'Enviar mensagem'}
                 </button>

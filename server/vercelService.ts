@@ -5,7 +5,7 @@ import type {
   VercelDeploymentSummary,
   VercelTechnicalData,
 } from '../src/types/portfolio.ts';
-import { loadStore, saveStore } from './store.ts';
+import { isExcludedProjectName, loadStore, saveStore } from './store.ts';
 
 const VERCEL_API_BASE = 'https://api.vercel.com';
 
@@ -566,7 +566,9 @@ async function syncVercelProjectsInternal(options?: {
   }
 
   try {
-    const rawProjects = await fetchAllProjectsPaginated();
+    const rawProjects = (await fetchAllProjectsPaginated()).filter(
+      (proj) => !isExcludedProjectName(proj.name)
+    );
     const enriched = await runWithConcurrency(rawProjects, 5, (proj) =>
       enrichVercelProject(proj, probePublic)
     );
@@ -640,6 +642,10 @@ async function syncVercelProjectsInternal(options?: {
                 ? 'privado'
                 : 'em_desenvolvimento',
             origin: 'proprio',
+            accentTone: 'blue',
+            demoUrl: tech.primaryUrl || undefined,
+            isPublicDemo: tech.publicAccess === 'PUBLIC',
+            landingPagePublished: true,
             visible: true,
             featured: false,
             hasCaseStudy: false,

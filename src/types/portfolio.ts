@@ -33,10 +33,28 @@ export type ProjectCategory =
 
 export type ProjectOrigin = 'proprio' | 'cliente' | 'experimento' | 'parceria';
 
+export type ProductAccentTone =
+  | 'blue'
+  | 'indigo'
+  | 'emerald'
+  | 'amber'
+  | 'cyan'
+  | 'slate';
+
 export interface ProjectMediaItem {
   type: 'image' | 'video';
   url: string;
   caption?: string;
+}
+
+export interface ProjectDemoVideo {
+  webmUrl: string;
+  mp4Url: string;
+  posterUrl: string;
+  durationSec: number;
+  captureWidth: number;
+  captureHeight: number;
+  mode: 'scroll' | 'walkthrough' | 'pan';
 }
 
 export interface VercelDeploymentSummary {
@@ -80,18 +98,30 @@ export interface VercelTechnicalData {
 export interface EditorialProjectData {
   key: string;
   slug: string;
+  aliases?: string[];
   customTitle?: string;
+  categoryLabel?: string;
+  valueProposition?: string;
   summary?: string;
   problem?: string;
   solution?: string;
   architecture?: string;
   implementedFeatures?: string[];
+  benefits?: string[];
   technologies?: string[];
   myRole?: string;
   resultsEvidence?: string;
   category: ProjectCategory;
   editorialStatus: EditorialStatus;
   origin: ProjectOrigin;
+  accentTone?: ProductAccentTone;
+  coverImage?: string;
+  showcaseVisual?: string;
+  demoVideo?: ProjectDemoVideo;
+  requiresLogin?: boolean;
+  demoUrl?: string;
+  isPublicDemo?: boolean;
+  landingPagePublished?: boolean;
   visible: boolean;
   featured: boolean;
   hasCaseStudy: boolean;
@@ -141,13 +171,13 @@ export interface ContactSubmission {
 }
 
 export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
-  erp_sistemas: 'Sistemas Empresariais / ERP',
-  crm_vendas: 'CRM e Vendas',
+  erp_sistemas: 'ERP e Gestão Empresarial',
+  crm_vendas: 'CRM e Gestão Comercial',
   ia_agentes: 'Inteligência Artificial e Agentes',
-  automacao_integracoes: 'Automação e Integrações',
+  automacao_integracoes: 'Automação e Gestão Operacional',
   ecommerce_marketplaces: 'E-commerce e Marketplaces',
-  aplicacoes_web: 'Aplicações Web',
-  ferramentas_dados: 'Ferramentas de Dados',
+  aplicacoes_web: 'Aplicações Web e Plataformas',
+  ferramentas_dados: 'Ferramentas de Dados e Inteligência',
 };
 
 export const EDITORIAL_STATUS_LABELS: Record<EditorialStatus, string> = {
@@ -159,7 +189,7 @@ export const EDITORIAL_STATUS_LABELS: Record<EditorialStatus, string> = {
 };
 
 export const ORIGIN_LABELS: Record<ProjectOrigin, string> = {
-  proprio: 'Projeto próprio',
+  proprio: 'Produto próprio',
   cliente: 'Projeto de cliente',
   experimento: 'Experimento / P&D',
   parceria: 'Parceria técnica',
