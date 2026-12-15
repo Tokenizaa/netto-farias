@@ -73,21 +73,33 @@ try {
 
     const videoHandle = await video.elementHandle();
     await desktop.waitForFunction((element) => element.readyState >= 2, videoHandle, { timeout: 12000 });
-    const playButton = card.getByRole('button', { name: /Reproduzir demonstração/ });
-    if (await playButton.count()) {
-      await playButton.click();
+    const toggleButton = card.locator(
+      'button[aria-label^="Pausar demonstração"], button[aria-label^="Reproduzir demonstração"]'
+    );
+    const initialLabel = await toggleButton.getAttribute('aria-label');
+    const initialState = await videoHandle.evaluate((element) => ({
+      paused: element.paused,
+      currentTime: element.currentTime,
+      readyState: element.readyState,
+    }));
+    console.log(`Player state before controls (${await card.getAttribute('id')}): ${JSON.stringify({ initialLabel, ...initialState })}`);
+
+    if (initialLabel?.startsWith('Pausar')) {
+      await toggleButton.click();
+      await desktop.waitForFunction((element) => element.paused, videoHandle, { timeout: 7000 });
     }
+
+    await toggleButton.click();
     await desktop.waitForFunction(
       (element) => !element.paused && element.currentTime > 0,
       videoHandle,
       { timeout: 12000 }
     );
 
-    const pauseButton = card.getByRole('button', { name: /Pausar demonstração/ });
-    await pauseButton.click();
+    await toggleButton.click();
     await desktop.waitForFunction((element) => element.paused, videoHandle, { timeout: 7000 });
 
-    await card.getByRole('button', { name: /Reproduzir demonstração/ }).click();
+    await toggleButton.click();
     await desktop.waitForFunction((element) => !element.paused, videoHandle, { timeout: 7000 });
     console.log(`Desktop playback and controls passed: ${await card.getAttribute('id')}`);
   }
