@@ -1,0 +1,96 @@
+name: Complete and validate project demos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/complete-project-demos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: complete-project-demos-main
+  cancel-in-progress: false
+
+jobs:
+  generate-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install project dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Generate missing WebM and MP4 from existing captures
+        run: |
+          node scripts/capture-demos.mjs videos-only \
+            fiatlux juriscore adeus-multas defesai-saude stella-tea zaffari-5x2 emprestmais
+
+      - name: Validate all captures, posters and video streams
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const manifest = JSON.parse(fs.readFileSync('data/capture-manifest.json', 'utf8'));
+          if (manifest.length !== 13) throw new Error(`Expected 13 manifest entries; found ${manifest.length}`);
+          for (const item of manifest) {
+            if (item.status !== 'captured') throw new Error(`${item.slug}: capture status is ${item.status}`);
+            for (const [label, relative] of [
+              ['full-page capture', item.fullPngPath],
+              ['poster', item.posterPath],
+              ['WebM', item.webmPath],
+              ['MP4', item.mp4Path],
+            ]) {
+              const file = relative?.startsWith('/') ? `public${relative}` : relative;
+              if (!file || !fs.existsSync(file)) throw new Error(`${item.slug}: missing ${label} (${file})`);
+              if (fs.statSync(file).size < 1024) throw new Error(`${item.slug}: suspiciously small ${label}: ${file}`);
+            }
+          }
+          console.log('Manifest: 13/13 projects have capture, poster, WebM and MP4 files with non-trivial size.');
+          NODE
+          for file in public/demos/*.webm public/demos/*.mp4; do
+            test -s "$file"
+            ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height -show_entries format=duration -of json "$file" > /tmp/probe.json
+            node -e "const p=require('/tmp/probe.json'); if(!p.streams?.length || !Number(p.format?.duration) || Number(p.format.duration)<=0) process.exit(1)"
+            ffmpeg -v error -i "$file" -f null -
+            echo "Validated: $file"
+          done
+          test "$(find public/demos -maxdepth 1 -name '*.webm' | wc -l)" -eq 13
+          test "$(find public/demos -maxdepth 1 -name '*.mp4' | wc -l)" -eq 13
+          test "$(find public/demos -maxdepth 1 -name '*-poster.jpg' | wc -l)" -eq 13
+          test "$(find data/captures -maxdepth 1 -name '*-full.png' | wc -l)" -eq 13
+
+      - name: Commit generated demos and updated manifest
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/demos data/capture-manifest.json
+          if git diff --cached --quiet; then
+            echo "No generated media changes to commit."
+          else
+            git commit -m "fix: complete all 13 project demo videos"
+            git push origin HEAD:main
+          fi
+
+      - name: TypeScript and production build
+        run: |
+          npm run lint
+          npm run build
