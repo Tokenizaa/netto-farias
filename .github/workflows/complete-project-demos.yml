@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - ".github/workflows/complete-project-demos.yml"
       - "package.json"
+      - "scripts/capture-demos.mjs"
   workflow_dispatch:
 
 permissions:
@@ -44,8 +44,18 @@ jobs:
 
       - name: Generate missing WebM and MP4 from existing captures
         run: |
-          node scripts/capture-demos.mjs videos-only \
-            fiatlux juriscore adeus-multas defesai-saude stella-tea zaffari-5x2 emprestmais
+          missing=0
+          for slug in fiatlux juriscore adeus-multas defesai-saude stella-tea zaffari-5x2 emprestmais; do
+            for ext in webm mp4; do
+              test -s "public/demos/$slug.$ext" || missing=1
+            done
+          done
+          if [ "$missing" -eq 1 ]; then
+            node scripts/capture-demos.mjs videos-only \
+              fiatlux juriscore adeus-multas defesai-saude stella-tea zaffari-5x2 emprestmais
+          else
+            echo "All targeted demo formats already exist; generation skipped."
+          fi
 
       - name: Validate all captures, posters and video streams
         shell: bash
@@ -86,7 +96,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/demos data/capture-manifest.json
+          git add public/demos data/capture-manifest.json bun.lock
           if git diff --cached --quiet; then
             echo "No generated media changes to commit."
           else
