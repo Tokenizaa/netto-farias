@@ -329,29 +329,12 @@ export function OnePagePortfolio({
                 Transformo desafios de negócio em soluções digitais funcionais.
               </h1>
 
-              <div className="mt-5 max-w-xl space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-                <p>
-                  Sou{' '}
-                  <strong className="font-semibold text-slate-900 dark:text-white">
-                    Netto Farias
-                  </strong>
-                  , desenvolvedor Full-Stack com vasta experiência em
-                  WordPress e atuação em arquitetura de aplicações,
-                  inteligência artificial, Vibe Coding, integrações e
-                  automação de processos.
-                </p>
-                <p>
-                  Desenvolvo desde sites e plataformas WordPress até sistemas
-                  e aplicações personalizadas. Combino engenharia de software
-                  com desenvolvimento assistido por IA para transformar
-                  necessidades reais em soluções funcionais.
-                </p>
-                <p>
-                  Atuo de forma independente e também como parceiro técnico de
-                  empresas, agências e equipes que precisam desenvolver,
-                  integrar ou evoluir soluções digitais.
-                </p>
-              </div>
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
+                Desenvolvedor Full-Stack com experiência sólida em WordPress.
+                Crio sites, plataformas e sistemas sob medida, conectando
+                engenharia de software, inteligência artificial e automação
+                para transformar necessidades reais em soluções funcionais.
+              </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <a
