@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   Check,
   GitBranch,
-  Globe,
   Lock,
 } from 'lucide-react';
 import {
