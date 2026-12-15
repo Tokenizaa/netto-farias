@@ -72,23 +72,7 @@ function getProjectTrack(slug: string): Exclude<PortfolioTrack, 'all'> {
   return 'training_business';
 }
 
-const AUDIENCE_PILLARS = [
-  {
-    title: 'Agências digitais e de marketing',
-    description:
-      'Parceria técnica independente para ampliar capacidade de entrega, executar sistemas sob demanda e resolver demandas com IA e integrações.',
-  },
-  {
-    title: 'Empresas, startups e consultorias',
-    description:
-      'Atuação direta na concepção, arquitetura, desenvolvimento e evolução de plataformas, sistemas internos e automações operacionais.',
-  },
-  {
-    title: 'Recrutadores e lideranças técnicas',
-    description:
-      'Repertório documentado com projetos reais em produção, evidenciando capacidade de execução de ponta a ponta e visão sistêmica.',
-  },
-];
+
 
 const PROFESSIONAL_SERVICES = [
   {
@@ -427,100 +411,49 @@ export function OnePagePortfolio({
         </div>
       </section>
 
-      {/* ESPECIALIDADES EM DESTAQUE — POSICIONAMENTO IMEDIATO */}
+      {/* 2. ESPECIALIDADES E FORMAS DE ATUAÇÃO — SEÇÃO UNIFICADA */}
       <section
-        aria-label="Principais especialidades profissionais"
-        className="border-b border-slate-200/80 bg-[#FAFBFD] dark:border-white/[0.08] dark:bg-[#0B0F17]"
+        id="apresentacao"
+        aria-label="Especialidades e formas de atuação"
+        className="border-y border-slate-200/80 bg-[#FAFBFD] dark:border-white/[0.08] dark:bg-[#0B0F17]"
       >
-        <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 lg:py-11">
-          <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+          <div className="flex flex-col gap-3 border-b border-slate-200/80 pb-7 dark:border-white/[0.08] md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
-                Especialidades em evidência
+                Áreas de atuação
               </p>
-              <h2 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white sm:text-xl">
-                Diferentes formas de transformar ideias em soluções digitais
+              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
+                Da presença digital a sistemas e automações.
               </h2>
             </div>
-            <p className="max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              Experiência em plataformas consolidadas, engenharia de software e
-              desenvolvimento acelerado com inteligência artificial.
+            <p className="max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+              Soluções construídas conforme o desafio: plataformas de conteúdo,
+              aplicações sob medida e processos conectados por inteligência artificial.
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-x-8 gap-y-7 pt-7 sm:grid-cols-2 lg:grid-cols-4">
             {FEATURED_SPECIALTIES.map((specialty, index) => (
-              <article
-                key={specialty.title}
-                className="border-t border-slate-200 pt-4 dark:border-white/10"
-              >
+              <article key={specialty.title} className="min-w-0">
                 <span className="font-mono text-[10px] font-semibold tracking-wide text-blue-600 dark:text-blue-400">
                   0{index + 1} / {specialty.eyebrow}
                 </span>
                 <h3 className="mt-2 font-display text-base font-bold text-slate-950 dark:text-white">
                   {specialty.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {specialty.description}
                 </p>
               </article>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* 2. APRESENTAÇÃO PROFISSIONAL — SOBRE MINHA ATUAÇÃO */}
-      <section
-        id="apresentacao"
-        className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24"
-      >
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 lg:col-span-7">
-            <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
-              Atuação profissional
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
-              Sobre minha atuação
-            </h2>
-
-            <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-              <p>
-                Minha atuação combina desenvolvimento Full-Stack, vasta
-                experiência com WordPress e aplicação prática de inteligência
-                artificial. Também utilizo Vibe Coding para acelerar a
-                experimentação e a construção de soluções digitais.
-              </p>
-              <p>
-                Trabalho tanto na criação e evolução de sites e plataformas
-                WordPress quanto no desenvolvimento de sistemas e aplicações
-                sob medida. As entregas podem envolver regras de negócio,
-                arquitetura, integrações, dados, automação e experiência de
-                utilização.
-              </p>
-              <p>
-                Utilizo ferramentas de IA como parceiras no processo de
-                desenvolvimento — da concepção e prototipação à implementação —
-                mantendo atenção à arquitetura, legibilidade, validação e
-                evolução do software. Posso atuar desde a definição técnica até
-                a publicação, integração e manutenção da solução.
-              </p>
-            </div>
-          </div>
-
-          <div className="min-w-0 space-y-5 lg:col-span-5">
-            {AUDIENCE_PILLARS.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="border-t border-slate-200/85 pt-4 dark:border-white/[0.1]"
-              >
-                <h3 className="font-display text-sm font-bold text-slate-950 dark:text-white">
-                  {pillar.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                  {pillar.description}
-                </p>
-              </div>
-            ))}
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-slate-200/80 pt-5 text-xs font-medium text-slate-500 dark:border-white/[0.08] dark:text-slate-400">
+            <span className="text-slate-800 dark:text-slate-200">Colaboração com</span>
+            <span>Empresas e startups</span>
+            <span>Agências e consultorias</span>
+            <span>Equipes de produto e tecnologia</span>
           </div>
         </div>
       </section>
