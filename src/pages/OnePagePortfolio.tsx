@@ -152,9 +152,9 @@ const VERIFIED_STACK = [
 const FEATURED_SPECIALTIES = [
   {
     eyebrow: 'Plataformas e presença digital',
-    title: 'WordPress',
+    title: 'Sites e plataformas digitais',
     description:
-      'Experiência ampla na criação, personalização e evolução de sites e plataformas de conteúdo.',
+      'Criação e evolução de experiências digitais e plataformas de conteúdo, com tecnologias como WordPress quando o contexto pede.',
   },
   {
     eyebrow: 'Engenharia de software',
@@ -305,8 +305,7 @@ export function OnePagePortfolio({
           {/* Quiet utility strip */}
           <div className="mb-10 border-b border-slate-100 pb-4 dark:border-white/[0.06]">
             <p className="text-xs font-medium text-slate-600 dark:text-slate-400">
-              Netto Farias · Full-Stack | WordPress | Inteligência Artificial |
-              Vibe Coding e Automação
+              Netto Farias · Desenvolvimento de Software | Arquitetura | IA | Automação
             </p>
           </div>
 
@@ -321,19 +320,15 @@ export function OnePagePortfolio({
                 Netto Farias
               </p>
               <p className="mt-1 text-xs font-semibold tracking-wide text-blue-600 dark:text-blue-400 sm:text-sm">
-                Desenvolvimento Full-Stack | WordPress | Inteligência Artificial
-                e Vibe Coding | Automação
+                Desenvolvimento Full-Stack | Arquitetura de Software | IA e Automação
               </p>
 
               <h1 className="mt-4 font-display text-[clamp(2rem,3.5vw,3.1rem)] font-bold leading-[1.12] tracking-tight text-slate-950 dark:text-white [text-wrap:balance]">
-                Transformo desafios de negócio em soluções digitais funcionais.
+                Transformo ideias e desafios complexos em produtos digitais.
               </h1>
 
               <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-                Desenvolvedor Full-Stack com experiência sólida em WordPress.
-                Crio sites, plataformas e sistemas sob medida, conectando
-                engenharia de software, inteligência artificial e automação
-                para transformar necessidades reais em soluções funcionais.
+                Atuo no desenvolvimento de software de ponta a ponta — da arquitetura e experiência de uso ao backend, dados e integrações. Combino engenharia de software, inteligência artificial e automação para criar produtos digitais consistentes, úteis e preparados para evoluir.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
