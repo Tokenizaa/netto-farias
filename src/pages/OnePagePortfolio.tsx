@@ -794,7 +794,7 @@ export function OnePagePortfolio({
                       className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
                     >
                       <MessageSquare className="h-4 w-4" />
-                      <span>{contact?.whatsapp}</span>
+                      <span>Conversar pelo WhatsApp</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   ) : (
@@ -834,7 +834,7 @@ export function OnePagePortfolio({
                       rel="noopener noreferrer"
                       className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
                     >
-                      <span className="truncate">{contact?.linkedin}</span>
+                      <span className="truncate">Abrir perfil no LinkedIn</span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                     </a>
                   ) : (
@@ -855,7 +855,7 @@ export function OnePagePortfolio({
                       rel="noopener noreferrer"
                       className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
                     >
-                      <span className="truncate">{contact?.github}</span>
+                      <span className="truncate">Abrir perfil no GitHub</span>
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                     </a>
                   ) : (
