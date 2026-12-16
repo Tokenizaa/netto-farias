@@ -235,13 +235,13 @@ export function WhatsAppTriageButton() {
                 </div>
               )}
 
-              {selectedIntent === 'projeto' && (
+              {(selectedIntent === 'projeto_exclusivo' || selectedIntent === 'freelancer' || selectedIntent === 'parceria') && (
                 <div>
                   <label
                     htmlFor="wa-project-description"
                     className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
-                    Nome ou breve descrição do projeto (opcional)
+                    Detalhes da demanda ou colaboração (opcional)
                   </label>
                   <textarea
                     id="wa-project-description"
