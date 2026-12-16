@@ -4,11 +4,13 @@ import {
   Briefcase,
   FolderCode,
   Handshake,
+  Building2,
+  BriefcaseBusiness,
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
-type TriageIntent = 'clt' | 'freelancer' | 'projeto';
+type TriageIntent = 'clt' | 'pj' | 'projeto_exclusivo' | 'freelancer' | 'parceria';
 
 const WHATSAPP_NUMBER = '5551994096322';
 
@@ -20,39 +22,49 @@ const TRIAGE_OPTIONS: {
 }[] = [
   {
     id: 'clt',
-    title: 'Oportunidade CLT',
-    helper: 'Tenho uma oportunidade de trabalho em regime CLT.',
+    title: 'Contratação CLT',
+    helper: 'Quero conversar sobre uma oportunidade em regime CLT.',
     icon: Briefcase,
   },
   {
-    id: 'freelancer',
-    title: 'Oportunidade Freelancer',
-    helper: 'Procuro um profissional para um trabalho freelancer ou parceria.',
-    icon: Handshake,
+    id: 'pj',
+    title: 'Contratação PJ',
+    helper: 'Quero conversar sobre uma oportunidade em regime PJ.',
+    icon: Building2,
   },
   {
-    id: 'projeto',
-    title: 'Projeto específico',
-    helper:
-      'Quero conversar sobre o desenvolvimento de um projeto ou solução digital.',
+    id: 'projeto_exclusivo',
+    title: 'Projeto exclusivo',
+    helper: 'Quero desenvolver uma solução digital sob medida.',
     icon: FolderCode,
+  },
+  {
+    id: 'freelancer',
+    title: 'Freelancer / Projeto pontual',
+    helper: 'Tenho uma demanda específica ou trabalho pontual.',
+    icon: BriefcaseBusiness,
+  },
+  {
+    id: 'parceria',
+    title: 'Parceria técnica / White label',
+    helper: 'Quero conversar sobre colaboração técnica recorrente.',
+    icon: Handshake,
   },
 ];
 
 function buildWhatsAppUrl(intent: TriageIntent, projectDetails: string): string {
   let message = '';
-  if (intent === 'clt') {
-    message =
-      'Olá, Netto! Tenho uma oportunidade de trabalho em regime CLT e gostaria de conversar com você.';
-  } else if (intent === 'freelancer') {
-    message =
-      'Olá, Netto! Tenho uma oportunidade de trabalho freelancer ou parceria e gostaria de conversar sobre os detalhes.';
-  } else {
-    const trimmed = projectDetails.trim();
-    message = trimmed
-      ? `Olá, Netto! Conheci seu portfólio e gostaria de conversar sobre um projeto específico: ${trimmed}.`
-      : 'Olá, Netto! Conheci seu portfólio e gostaria de conversar sobre um projeto específico.';
-  }
+  const messages: Record<TriageIntent, string> = {
+    clt: 'Olá, Netto! Quero conversar sobre uma oportunidade de contratação CLT.',
+    pj: 'Olá, Netto! Quero conversar sobre uma oportunidade de contratação PJ.',
+    projeto_exclusivo: 'Olá, Netto! Quero conversar sobre o desenvolvimento de um projeto exclusivo.',
+    freelancer: 'Olá, Netto! Tenho uma demanda freelancer ou um projeto pontual.',
+    parceria: 'Olá, Netto! Quero conversar sobre uma parceria técnica ou atuação white label.',
+  };
+  const trimmed = projectDetails.trim();
+  message = trimmed && (intent === 'projeto_exclusivo' || intent === 'freelancer' || intent === 'parceria')
+    ? `${messages[intent]} Detalhes: ${trimmed}.`
+    : messages[intent];
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
