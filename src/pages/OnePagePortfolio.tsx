@@ -15,6 +15,7 @@ import type { SectionAnchor } from '../components/Navbar.tsx';
 import type {
   MergedProject,
   SiteContactSettings,
+  OpportunityType,
 } from '../types/portfolio.ts';
 import {
   getProjectCategoryLabel,
@@ -190,7 +191,8 @@ export function OnePagePortfolio({
   const [replyContact, setReplyContact] = useState('');
   const [audienceType, setAudienceType] = useState<
     'empresa' | 'agencia' | 'cliente'
-  >('agencia');
+  >('empresa');
+  const [opportunityType, setOpportunityType] = useState<OpportunityType | ''>('');
   const [serviceInterest, setServiceInterest] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -268,6 +270,7 @@ export function OnePagePortfolio({
           name,
           contact: replyContact,
           audienceType,
+          opportunityType,
           serviceInterest,
           message,
         }),
@@ -279,6 +282,7 @@ export function OnePagePortfolio({
         setSubmitted(true);
         setName('');
         setReplyContact('');
+        setOpportunityType('');
         setServiceInterest('');
         setMessage('');
       }
@@ -352,7 +356,7 @@ export function OnePagePortfolio({
                   }}
                   className="inline-flex min-h-[46px] items-center rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:bg-white/[0.04] dark:text-white dark:hover:bg-white/[0.08] whitespace-nowrap shrink-0"
                 >
-                  Conversar sobre um projeto
+                  Conversar sobre uma oportunidade
                 </a>
               </div>
             </motion.div>
@@ -761,15 +765,14 @@ export function OnePagePortfolio({
             </h2>
             <div className="mt-3 max-w-3xl space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               <p>
-                Se você representa uma agência, empresa ou equipe de tecnologia e
-                procura um profissional para desenvolver uma solução, integrar
-                sistemas, implementar inteligência artificial ou ampliar sua
-                capacidade técnica de entrega, estou aberto a conversar.
+                Estou aberto a oportunidades para integrar equipes de desenvolvimento,
+                tecnologia ou produto, assumir a construção de um projeto exclusivo
+                para uma empresa ou contribuir em demandas específicas.
               </p>
               <p>
-                Posso contribuir em projetos específicos, demandas recorrentes,
-                desenvolvimento de produtos digitais ou como parceiro técnico de
-                equipes e agências.
+                Podemos conversar sobre contratação CLT ou PJ, desenvolvimento de
+                produtos digitais, trabalho freelancer ou parceria técnica com
+                agências, consultorias e equipes de tecnologia.
               </p>
             </div>
           </div>
@@ -871,7 +874,7 @@ export function OnePagePortfolio({
             <div className="min-w-0 lg:col-span-7">
               <div className="studio-card-shadow rounded-2xl border border-slate-200/85 bg-white p-6 sm:p-8 dark:border-white/[0.08] dark:bg-[#111827]">
                 <h3 className="font-display text-base font-bold text-slate-950 dark:text-white">
-                  Falar sobre uma oportunidade ou projeto
+                  Falar sobre uma oportunidade profissional ou projeto
                 </h3>
 
                 {submitted ? (
@@ -931,13 +934,36 @@ export function OnePagePortfolio({
                       </div>
                     </div>
 
+                    <div>
+                      <label
+                        htmlFor="contact-opportunity"
+                        className="block text-xs font-medium text-slate-700 dark:text-slate-300"
+                      >
+                        Modalidade de interesse
+                      </label>
+                      <select
+                        id="contact-opportunity"
+                        required
+                        value={opportunityType}
+                        onChange={(e) => setOpportunityType(e.target.value as OpportunityType)}
+                        className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
+                      >
+                        <option value="">Selecione como podemos conversar</option>
+                        <option value="clt">Contratação CLT</option>
+                        <option value="pj">Contratação PJ</option>
+                        <option value="projeto_exclusivo">Projeto exclusivo / Desenvolvimento sob medida</option>
+                        <option value="freelancer">Trabalho freelancer / Projeto pontual</option>
+                        <option value="parceria">Parceria técnica / White label</option>
+                      </select>
+                    </div>
+
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
                         <label
                           htmlFor="contact-audience"
                           className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                         >
-                          Perfil da contratação ou parceria
+                          Tipo de organização
                         </label>
                         <select
                           id="contact-audience"
@@ -949,15 +975,9 @@ export function OnePagePortfolio({
                           }
                           className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
                         >
-                          <option value="agencia">
-                            Agência / Parceiro técnico
-                          </option>
-                          <option value="empresa">
-                            Empresa / Recrutamento / Equipe de produto
-                          </option>
-                          <option value="cliente">
-                            Projeto independente / Consultoria
-                          </option>
+                          <option value="empresa">Empresa / Recrutamento / Equipe de produto</option>
+                          <option value="agencia">Agência / Consultoria</option>
+                          <option value="cliente">Cliente / Contratante independente</option>
                         </select>
                       </div>
                       <div>
@@ -983,7 +1003,7 @@ export function OnePagePortfolio({
                         htmlFor="contact-message"
                         className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                       >
-                        Contexto do projeto ou oportunidade
+                        Detalhes da oportunidade ou do projeto
                       </label>
                       <textarea
                         id="contact-message"
@@ -991,7 +1011,7 @@ export function OnePagePortfolio({
                         rows={4}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Compartilhe o escopo, desafio técnico, modelo de colaboração ou oportunidade."
+                        placeholder="Conte brevemente sobre a vaga, modelo de contratação, escopo do projeto ou necessidade da equipe."
                         className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white p-3.5 text-sm text-slate-900 focus:border-blue-500 focus:outline-none dark:border-white/10 dark:bg-[#0B0F17] dark:text-white"
                       />
                     </div>
@@ -1009,7 +1029,7 @@ export function OnePagePortfolio({
                     >
                       {submitting
                         ? 'Enviando...'
-                        : 'Falar sobre uma oportunidade ou projeto'}
+                        : 'Enviar apresentação'}
                     </button>
                   </form>
                 )}
