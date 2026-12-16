@@ -141,6 +141,14 @@ export function createApiApp(): express.Express {
       body.audienceType === 'cliente'
         ? body.audienceType
         : 'cliente';
+    const opportunityType =
+      body.opportunityType === 'clt' ||
+      body.opportunityType === 'pj' ||
+      body.opportunityType === 'projeto_exclusivo' ||
+      body.opportunityType === 'freelancer' ||
+      body.opportunityType === 'parceria'
+        ? body.opportunityType
+        : 'nao_informado';
     const serviceInterest =
       typeof body.serviceInterest === 'string'
         ? body.serviceInterest.trim().slice(0, 120)
@@ -168,6 +176,7 @@ export function createApiApp(): express.Express {
       name,
       contact,
       audienceType,
+      opportunityType,
       serviceInterest,
       message,
       createdAt: new Date().toISOString(),
