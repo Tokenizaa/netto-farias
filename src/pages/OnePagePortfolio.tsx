@@ -649,15 +649,15 @@ export function OnePagePortfolio({
       >
         <div className="max-w-3xl">
           <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
-            Serviços e parcerias técnicas
+            Serviços e possibilidades de atuação
           </p>
           <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white [text-wrap:balance] sm:text-3xl">
             Como posso contribuir com sua empresa ou equipe
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            Atuação profissional independente para contratação direta em
-            projetos específicos, demandas recorrentes ou parceria técnica com
-            agências, consultorias e equipes de tecnologia.
+            Posso integrar uma equipe em regime CLT ou PJ, assumir o desenvolvimento
+            de um projeto exclusivo ou atuar de forma independente em demandas
+            pontuais e parcerias técnicas.
           </p>
         </div>
 
@@ -758,10 +758,10 @@ export function OnePagePortfolio({
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="border-b border-slate-200/80 pb-8 dark:border-white/[0.08]">
             <p className="text-xs font-semibold text-blue-600 dark:text-blue-400">
-              Parcerias e contratação
+              Oportunidades profissionais e projetos
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-3xl">
-              Vamos conversar sobre seu próximo projeto?
+              Vamos conversar sobre uma oportunidade ou projeto?
             </h2>
             <div className="mt-3 max-w-3xl space-y-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
               <p>
