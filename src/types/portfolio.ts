@@ -160,11 +160,20 @@ export interface SiteContactSettings {
   location: string;
 }
 
+export type OpportunityType =
+  | 'clt'
+  | 'pj'
+  | 'projeto_exclusivo'
+  | 'freelancer'
+  | 'parceria'
+  | 'nao_informado';
+
 export interface ContactSubmission {
   id: string;
   name: string;
   contact: string;
   audienceType: 'empresa' | 'agencia' | 'cliente';
+  opportunityType: OpportunityType;
   serviceInterest: string;
   message: string;
   createdAt: string;
