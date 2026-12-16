@@ -1037,7 +1037,7 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
                         <p className="font-semibold text-slate-950 dark:text-white">
                           {msg.name} ·{' '}
                           <span className="font-normal text-blue-600 dark:text-blue-400">
-                            {msg.audienceType}
+                            {msg.audienceType === 'empresa' ? 'Empresa / Recrutamento' : msg.audienceType === 'agencia' ? 'Agência / Consultoria' : 'Cliente / Contratante'}
                           </span>
                         </p>
                         <p className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
@@ -1053,6 +1053,16 @@ export function AdminPage({ onCatalogUpdated }: AdminPageProps) {
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
                     </div>
+                    <p className="mt-2 font-medium text-blue-600 dark:text-blue-400">
+                      Modalidade: {{
+                        clt: 'Contratação CLT',
+                        pj: 'Contratação PJ',
+                        projeto_exclusivo: 'Projeto exclusivo',
+                        freelancer: 'Freelancer / Projeto pontual',
+                        parceria: 'Parceria técnica / White label',
+                        nao_informado: 'Não informado (mensagem antiga)',
+                      }[msg.opportunityType || 'nao_informado']}
+                    </p>
                     {msg.serviceInterest && (
                       <p className="mt-2 font-medium text-slate-700 dark:text-slate-300">
                         Assunto: {msg.serviceInterest}
